@@ -1,104 +1,81 @@
 import React from "react";
 import Link from "next/link";
 import type { Product } from "@/types";
-import { MartBadge } from "./badges/MartBadge";
-import { VerifiedBadge } from "./badges/VerifiedBadge";
-import { DiscountBadge } from "./badges/DiscountBadge";
-import { RatingStars } from "./ui/RatingStars";
 
 function formatTaka(amount: number) {
   return "৳" + amount.toLocaleString("en-BD");
 }
 
-export function ProductCard({
-  product,
-  rail = false,
-}: {
-  product: Product;
-  rail?: boolean;
-}) {
-  const defaultVariant = product.variants[0];
+export function ProductCard({ product }: { product: Product; rail?: boolean }) {
   const lowestPrice = product.variants.length > 0
-    ? Math.min(...product.variants.map((v) => parseFloat(v.price)))
+    ? Math.min(...product.variants.map((variant) => parseFloat(variant.price)))
     : 0;
 
-  const compareAt = defaultVariant?.compareAtPrice
-    ? parseFloat(defaultVariant.compareAtPrice)
+  const compareAt = product.variants[0]?.compareAtPrice
+    ? parseFloat(product.variants[0].compareAtPrice)
     : null;
 
-  const discount =
-    compareAt && compareAt > lowestPrice
-      ? Math.round((1 - lowestPrice / compareAt) * 100)
-      : 0;
+  const discount = compareAt && compareAt > lowestPrice
+    ? Math.round((1 - lowestPrice / compareAt) * 100)
+    : 0;
 
   const image = product.images[0]?.url ?? "/placeholder-product.jpg";
   const rating = Number(product.avgRating ?? 0);
-  const widthClass = rail ? "w-40 shrink-0 sm:w-48" : "w-full min-w-0";
 
   return (
-    <article
-      className={`premily-card premily-card-hover flex flex-col overflow-hidden group bg-white border border-gold rounded-2xl transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 ${widthClass}`}
-    >
-      <Link href={`/products/${product.slug}`} className="relative block overflow-hidden aspect-4/3 bg-surface-subtle">
+    <article className="w-full min-w-0 max-w-[240px] overflow-hidden rounded-2xl border border-[#EADFCD] bg-white shadow-sm transition-shadow duration-200 hover:shadow-md">
+      <Link
+        href={`/products/${product.slug}`}
+        className="relative block aspect-[4/3] w-full overflow-hidden bg-gray-100"
+      >
         {/* eslint-disable-next-line @next/next/no-img-element -- external product images */}
         <img
           src={image}
           alt={product.images[0]?.altText ?? product.name}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="h-full w-full object-cover"
         />
         {discount > 0 && (
-          <div className="absolute top-2 left-2 z-10">
-            <DiscountBadge discount={discount} />
-          </div>
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-[#E3C793] px-2 py-0.5 text-[11px] font-semibold italic text-[#1E1916] shadow-sm">
+            -{discount}%
+          </span>
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col gap-1.5 p-3">
+      <div className="flex flex-col gap-1.5 p-3">
         <Link href={`/products/${product.slug}`}>
-          <h3 className="line-clamp-2 text-xs sm:text-sm font-medium text-dark leading-snug group-hover:text-deep transition-colors">
+          <h3 className="line-clamp-1 text-xs font-medium leading-snug text-[#1E1916] sm:text-sm">
             {product.name}
           </h3>
         </Link>
 
-        {/* Pricing */}
-        <div className="flex items-baseline gap-1.5">
-          <span className="text-sm sm:text-base font-bold text-deep">
+        <div className="flex items-baseline gap-2">
+          <span className="text-sm font-bold text-[#B8924B] sm:text-base">
             {formatTaka(lowestPrice)}
           </span>
           {compareAt && compareAt > lowestPrice && (
-            <s className="text-[11px] text-muted line-through">
+            <span className="text-xs text-[#68605B] line-through">
               {formatTaka(compareAt)}
-            </s>
+            </span>
           )}
         </div>
 
-        {/* Rating and Sales Count */}
-        <div className="flex items-center justify-between text-[11px] text-muted">
-          {rating > 0 ? (
-            <RatingStars rating={rating} size="xs" showNumber reviewCount={product.reviewCount} />
-          ) : (
-            <span className="text-[10px] text-muted">New arrival</span>
+        <div className="flex items-center gap-1.5 pt-0.5">
+          {product.store.isPremilyMart && (
+            <span className="select-none rounded bg-[#1E1916] px-2 py-0.5 text-[10px] font-semibold italic text-[#E3C793]">
+              Mart
+            </span>
           )}
-          {product.salesCount && product.salesCount > 0 ? (
-            <span className="text-[10px] text-muted">{product.salesCount} sold</span>
-          ) : null}
-        </div>
-
-        {/* Store & Trust Badges */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-1 mt-auto border-t border-border-gold/30">
-          <Link
-            href={`/${product.store.slug}`}
-            className="text-[11px] text-muted hover:text-dark truncate max-w-27.5"
-            title={product.store.displayName}
-          >
-            {product.store.displayName}
-          </Link>
-
-          {product.store.isPremilyMart && <MartBadge size="sm" />}
           {product.store.verificationStatus === "VERIFIED" && !product.store.isPremilyMart && (
-            <VerifiedBadge size="sm" />
+            <span className="flex items-center gap-0.5 rounded border border-[#A7F3D0] bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-semibold italic text-[#047857]">
+              ✓Verified
+            </span>
           )}
+        </div>
+
+        <div className="pt-0.5 text-[11px] font-normal text-[#68605B]">
+          {rating > 0 ? `★ ${rating.toFixed(1)}` : "No ratings yet"}
+          {product.salesCount && product.salesCount > 0 ? ` · ${product.salesCount} sold` : ""}
         </div>
       </div>
     </article>
