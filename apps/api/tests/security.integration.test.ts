@@ -208,13 +208,33 @@ describe("PostgreSQL-backed API security and checkout integration", () => {
       });
     }
 
-    if (createdOrderIds.length) {
-      await prisma.payment.deleteMany({ where: { orderId: { in: createdOrderIds } } });
-      await prisma.orderItem.deleteMany({ where: { orderId: { in: createdOrderIds } } });
-      await prisma.order.deleteMany({ where: { id: { in: createdOrderIds } } });
+    // Checkout requests create records inside the service, so include every
+    // order belonging to our test users, not just the fixture orders above.
+    const testOrders = createdUserIds.length
+      ? await prisma.order.findMany({
+          where: { userId: { in: createdUserIds } },
+          select: { id: true },
+        })
+      : [];
+    const cleanupOrderIds = [
+      ...new Set([...createdOrderIds, ...testOrders.map((order) => order.id)]),
+    ];
+
+    if (cleanupOrderIds.length) {
+      await prisma.payment.deleteMany({
+        where: { orderId: { in: cleanupOrderIds } },
+      });
+      await prisma.orderItem.deleteMany({
+        where: { orderId: { in: cleanupOrderIds } },
+      });
+      await prisma.order.deleteMany({
+        where: { id: { in: cleanupOrderIds } },
+      });
     }
     if (createdUserIds.length) {
-      await prisma.orderGroup.deleteMany({ where: { userId: { in: createdUserIds } } });
+      await prisma.orderGroup.deleteMany({
+        where: { userId: { in: createdUserIds } },
+      });
     }
     if (createdProductIds.length) {
       await prisma.productVariant.deleteMany({ where: { productId: { in: createdProductIds } } });
