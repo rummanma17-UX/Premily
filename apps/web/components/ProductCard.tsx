@@ -11,8 +11,9 @@ export function ProductCard({ product }: { product: Product; rail?: boolean }) {
     ? Math.min(...product.variants.map((variant) => parseFloat(variant.price)))
     : 0;
 
-  const compareAt = product.variants[0]?.compareAtPrice
-    ? parseFloat(product.variants[0].compareAtPrice)
+  const defaultVariant = product.variants[0];
+  const compareAt = defaultVariant?.compareAtPrice
+    ? parseFloat(defaultVariant.compareAtPrice)
     : null;
 
   const discount = compareAt && compareAt > lowestPrice
@@ -66,7 +67,7 @@ export function ProductCard({ product }: { product: Product; rail?: boolean }) {
               Mart
             </span>
           )}
-          {product.store.verificationStatus === "VERIFIED" && !product.store.isPremilyMart && (
+          {product.store.verificationStatus === "VERIFIED" && (
             <span className="flex items-center gap-0.5 rounded border border-[#A7F3D0] bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-semibold italic text-[#047857]">
               ✓Verified
             </span>
