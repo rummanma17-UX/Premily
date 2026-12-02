@@ -12,6 +12,25 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: premily
+          POSTGRES_PASSWORD: premily_dev_password
+          POSTGRES_DB: premily_test_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U premily -d premily_test_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://premily:premily_dev_password@localhost:5432/premily_test_db?schema=public
+      JWT_SECRET: ci-only-secret-that-is-long-enough-32
+      NODE_ENV: test
+      WEB_ORIGIN: http://localhost:3000
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -25,16 +44,12 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Generate Prisma Client
         run: pnpm --filter api prisma:generate
-        env:
-          DATABASE_URL: postgresql://premily:premily_dev_password@localhost:5432/premily_db?schema=public
-          JWT_SECRET: ci-only-secret-that-is-long-enough-32
-      - name: Test API
+      - name: Prepare isolated test database
+        run: pnpm --filter api exec prisma db push
+      - name: Test API (unit and PostgreSQL integration)
         run: pnpm --filter api test
       - name: Build API
         run: pnpm --filter api build
-        env:
-          DATABASE_URL: postgresql://premily:premily_dev_password@localhost:5432/premily_db?schema=public
-          JWT_SECRET: ci-only-secret-that-is-long-enough-32
       - name: Lint web
         run: pnpm --filter web lint
       - name: Build web
