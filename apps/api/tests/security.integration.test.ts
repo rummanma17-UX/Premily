@@ -17,6 +17,7 @@ const createdProductIds: string[] = [];
 const createdCategoryIds: string[] = [];
 const createdOrderIds: string[] = [];
 let phoneCounter = 0;
+const phoneSeed = Number.parseInt(runId.slice(0, 8), 16) % 100_000_000;
 let server: Server | undefined;
 let apiBase = "";
 
@@ -38,7 +39,7 @@ const fixtures: {
 
 async function createUser(role: Role, active = true): Promise<AuthUser> {
   phoneCounter += 1;
-  const suffix = String(phoneCounter).padStart(8, "0");
+  const suffix = String((phoneSeed + phoneCounter) % 100_000_000).padStart(8, "0");
   const user = await prisma.user.create({
     data: {
       name: "Integration " + role + " " + suffix,
