@@ -263,7 +263,7 @@ describe("PostgreSQL-backed API security and checkout integration", () => {
     const customerOrderList = await request("/api/orders", fixtures.customerA);
     assert.equal(customerOrderList.status, 200);
     const customerOrders = (await customerOrderList.json()) as Array<{ id: string }>;
-    assert.deepEqual(customerOrders.map((order) => order.id), [fixtures.orderA.id]);
+    assert.deepEqual(customerOrders.map((order) => order.id).sort(), [fixtures.orderA.id, fixtures.duplicateTransactionOrder.id].sort());
 
     const sellerBOrdersResponse = await request(
       "/api/orders/seller",
