@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown, MapPin, Search, X } from "lucide-react";
+import { matchesDistrictSearch } from "@/lib/district-search";
 
 export type DistrictPickerOption = {
   name: string;
@@ -41,12 +42,9 @@ export function DistrictPicker({
   const searchInputId = id ? `${id}-search` : `district-search-${generatedId}`;
 
   const selectedDistrict = districts.find((district) => district.name === value);
-  const normalizedQuery = query.trim().toLocaleLowerCase();
-  const filteredDistricts = districts.filter((district) => (
-    !normalizedQuery ||
-    district.name.toLocaleLowerCase().includes(normalizedQuery) ||
-    (district.division ?? "").toLocaleLowerCase().includes(normalizedQuery)
-  ));
+  const filteredDistricts = districts.filter((district) =>
+    matchesDistrictSearch(district.name, district.division, query),
+  );
 
   const close = () => {
     setOpen(false);
@@ -181,7 +179,7 @@ export function DistrictPicker({
                 </span>
               </div>
 
-              <div className="grid max-h-[min(42vh,20rem)] grid-cols-1 gap-1 overflow-y-auto overscroll-contain pr-1 sm:max-h-64 sm:grid-cols-2">
+              <div className="grid max-h-[min(42vh,20rem)] grid-cols-1 gap-1 overflow-y-auto overscroll-contain pr-1 sm:max-h-64">
                 {filteredDistricts.length > 0 ? (
                   filteredDistricts.map((district) => {
                     const selected = district.name === value;
