@@ -20,6 +20,7 @@ import {
 import { CartService } from "@/lib/cart-service";
 import { MfsPaymentModal } from "@/components/checkout/MfsPaymentModal";
 import { MartBadge } from "@/components/badges/MartBadge";
+import { DistrictPicker } from "@/components/DistrictPicker";
 
 function formatTaka(amount: number) {
   return "৳" + amount.toLocaleString("en-BD");
@@ -334,25 +335,24 @@ export default function CheckoutPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-muted">District (64 Districts) *</label>
-                <select
+                <DistrictPicker
+                  label="District (64 Districts) *"
                   value={selectedDistrict}
-                  onChange={(e) => {
-                    localStorage.setItem("premily_delivery_district", e.target.value);
+                  onChange={(district) => {
+                    localStorage.setItem("premily_delivery_district", district);
                     window.dispatchEvent(new Event("premily_delivery_change"));
                   }}
+                  districts={districts.map((district) => ({
+                    name: district.districtName,
+                    division: district.division,
+                  }))}
                   disabled={districts.length === 0}
-                  required
-                  className="w-full appearance-auto px-3.5 py-2.5 rounded-xl border border-border-gold bg-cream/50 text-dark outline-none focus:border-deep transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  <option value="" disabled>Select your delivery district</option>
-                  {districts.map((district) => (
-                    <option key={district.districtName} value={district.districtName}>
-                      {district.districtName} ({district.division})
-                    </option>
-                  ))}
-                </select>
-                {districtLoadError && <p className="text-[10px] text-amber-700">{districtLoadError}</p>}
+                  placeholder="Select your delivery district"
+                  className="w-full"
+                />
+                {districtLoadError && (
+                  <p className="text-[10px] text-amber-700">{districtLoadError}</p>
+                )}
               </div>
 
               <div className="space-y-1">
