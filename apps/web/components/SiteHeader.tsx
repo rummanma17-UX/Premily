@@ -5,6 +5,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { apiFetch } from "@/lib/api";
 import { CartService } from "@/lib/cart-service";
 import type { DistrictShippingInfo } from "@/types";
+import { matchesDistrictSearch } from "@/lib/district-search";
 import {
   Check,
   ChevronDown,
@@ -80,14 +81,9 @@ export function SiteHeader() {
     setDistrictQuery("");
   };
 
-  const filteredDistricts = districts.filter((district) => {
-    const query = districtQuery.trim().toLocaleLowerCase();
-    return (
-      !query ||
-      district.districtName.toLocaleLowerCase().includes(query) ||
-      district.division.toLocaleLowerCase().includes(query)
-    );
-  });
+  const filteredDistricts = districts.filter((district) =>
+    matchesDistrictSearch(district.districtName, district.division, districtQuery),
+  );
 
   const selectedDistrictInfo = districts.find(
     (district) => district.districtName === selectedDistrict,
@@ -544,7 +540,7 @@ export function SiteHeader() {
                 </span>
               </div>
 
-              <div className="grid max-h-64 grid-cols-1 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2">
+              <div className="grid max-h-64 grid-cols-1 gap-1.5 overflow-y-auto overscroll-contain pr-1">
                 {districts.length === 0 ? (
                   <p className="col-span-full rounded-xl bg-cream/60 px-3 py-5 text-center text-xs text-muted">
                     Loading available districts…
