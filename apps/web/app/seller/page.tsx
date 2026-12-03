@@ -973,7 +973,7 @@ export default function SellerPanelPage() {
                   placeholder="Choose district"
                 />
 
-                <div className="flex items-center border border-border-gold rounded-xl px-2.5 py-1.5 bg-white">
+                <div className="flex items-center border border-border-gold rounded-xl px-2.5 py-1.5 bg-white focus-within:outline-none focus-within:ring-0">
                   <span className="text-muted mr-1 font-semibold">৳</span>
                   <input
                     type="number"
@@ -984,7 +984,7 @@ export default function SellerPanelPage() {
                     onChange={(e) => setNewOverrideRate(e.target.value)}
                     aria-label="Custom shipping rate in taka"
                     placeholder="Rate"
-                    className="w-20 min-w-0 outline-none font-semibold text-dark"
+                    className="w-20 min-w-0 !outline-none focus-visible:!outline-none focus-visible:ring-0 focus-visible:shadow-none font-semibold text-dark"
                   />
                 </div>
 
