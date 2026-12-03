@@ -36,8 +36,9 @@ export function DistrictPicker({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
-  const searchId = useId();
-  const searchInputId = id ?? `district-search-${searchId}`;
+  const generatedId = useId();
+  const triggerId = id ? `${id}-trigger` : `district-picker-${generatedId}`;
+  const searchInputId = id ? `${id}-search` : `district-search-${generatedId}`;
 
   const selectedDistrict = districts.find((district) => district.name === value);
   const normalizedQuery = query.trim().toLocaleLowerCase();
@@ -87,12 +88,13 @@ export function DistrictPicker({
   return (
     <div ref={rootRef} className={`relative min-w-0 ${className}`}>
       {label && (
-        <label className="mb-1.5 block text-xs font-semibold text-dark">
+        <label htmlFor={triggerId} className="mb-1.5 block text-xs font-semibold text-dark">
           {label}
         </label>
       )}
 
       <button
+        id={triggerId}
         type="button"
         onClick={() => (open ? close() : setOpen(true))}
         disabled={disabled}
@@ -131,7 +133,7 @@ export function DistrictPicker({
           <div
             role="dialog"
             aria-label={label ?? "Choose a district"}
-            className="fixed inset-x-3 top-[16vh] z-[70] mx-auto max-h-[68vh] max-w-lg overflow-hidden rounded-2xl border border-border-gold/70 bg-white shadow-2xl sm:absolute sm:inset-x-0 sm:top-full sm:mt-2 sm:max-h-[min(26rem,65vh)] sm:max-w-none"
+            className="fixed inset-x-3 top-[16vh] z-[70] mx-auto max-h-[68vh] max-w-lg overflow-hidden rounded-2xl border border-border-gold/70 bg-white shadow-2xl sm:absolute sm:inset-x-0 sm:top-full sm:mx-0 sm:mt-2 sm:w-full sm:max-h-[min(26rem,65vh)] sm:max-w-none"
           >
             <div className="flex items-center justify-between gap-3 border-b border-border-gold/50 bg-cream/50 px-4 py-3">
               <div className="min-w-0">
