@@ -50,15 +50,20 @@ export function DeliveryEstimator({ store }: { store: StoreSummary }) {
 
     searchRef.current?.focus();
 
+    const dismissSelector = () => {
+      setIsChanging(false);
+      setDistrictQuery("");
+    };
+
     const handlePointerDown = (event: PointerEvent) => {
       if (!selectorRef.current?.contains(event.target as Node)) {
-        closeSelector();
+        dismissSelector();
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        closeSelector();
+        dismissSelector();
       }
     };
 
