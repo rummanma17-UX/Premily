@@ -5,7 +5,10 @@ export const registerSchema = z.object({
   email: z.string().email("Invalid email address").optional().or(z.literal("")),
   phone: z
     .string()
-    .regex(/^01[3-9]\d{8}$/, "Invalid Bangladeshi phone number (e.g. 01712345678)"),
+    .regex(
+      /^01[3-9]\d{8}$/,
+      "Invalid Bangladeshi phone number (e.g. 01712345678)",
+    ),
   password: z.string().min(8, "Password must be at least 8 characters"),
   role: z.enum(["CUSTOMER", "SELLER"]).default("CUSTOMER"),
 });

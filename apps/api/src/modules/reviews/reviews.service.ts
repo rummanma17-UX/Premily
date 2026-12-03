@@ -80,7 +80,11 @@ export async function createProductReview(
   });
 }
 
-export async function getProductReviews(productId: string, page = 1, limit = 10) {
+export async function getProductReviews(
+  productId: string,
+  page = 1,
+  limit = 10,
+) {
   const skip = (page - 1) * limit;
 
   const [reviews, total, ratingStats] = await Promise.all([

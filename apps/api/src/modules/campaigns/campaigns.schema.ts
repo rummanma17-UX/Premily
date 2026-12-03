@@ -6,7 +6,9 @@ export const createCampaignSchema = z.object({
   description: z.string().max(500).optional(),
   bannerUrl: z.string().url().optional().or(z.literal("")),
   badgeText: z.string().max(30).optional(),
-  type: z.enum(["FLASH_SALE", "FESTIVAL", "SEASONAL", "CLEARANCE"]).default("FLASH_SALE"),
+  type: z
+    .enum(["FLASH_SALE", "FESTIVAL", "SEASONAL", "CLEARANCE"])
+    .default("FLASH_SALE"),
   startsAt: z.string().datetime(),
   endsAt: z.string().datetime(),
 });

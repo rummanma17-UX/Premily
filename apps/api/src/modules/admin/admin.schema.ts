@@ -46,4 +46,6 @@ export type AdminProductQuery = z.infer<typeof adminProductQuerySchema>;
 export type AdminOrderQuery = z.infer<typeof adminOrderQuerySchema>;
 export type AdminOrderStatusInput = z.infer<typeof adminOrderStatusSchema>;
 export type UpdateStoreMartInput = z.infer<typeof updateStoreMartSchema>;
-export type UpdateStoreVerificationInput = z.infer<typeof updateStoreVerificationSchema>;
+export type UpdateStoreVerificationInput = z.infer<
+  typeof updateStoreVerificationSchema
+>;

@@ -1,13 +1,20 @@
 import type { NextFunction, Request, Response } from "express";
 import type { AuthRequest } from "../../middleware/auth.js";
-import { calculateShippingSchema, updateStoreShippingSchema } from "./shipping.schema.js";
+import {
+  calculateShippingSchema,
+  updateStoreShippingSchema,
+} from "./shipping.schema.js";
 import {
   calculateShippingRates,
   getDistrictsList,
   updateStoreShipping,
 } from "./shipping.service.js";
 
-export async function getDistricts(_req: Request, res: Response, next: NextFunction) {
+export async function getDistricts(
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+) {
   try {
     const districts = await getDistrictsList();
     res.json(districts);
@@ -16,7 +23,11 @@ export async function getDistricts(_req: Request, res: Response, next: NextFunct
   }
 }
 
-export async function calculateShipping(req: Request, res: Response, next: NextFunction) {
+export async function calculateShipping(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
   try {
     const parsed = calculateShippingSchema.parse(req.body);
     const result = await calculateShippingRates(parsed);
@@ -26,7 +37,11 @@ export async function calculateShipping(req: Request, res: Response, next: NextF
   }
 }
 
-export async function updateMyStoreShipping(req: AuthRequest, res: Response, next: NextFunction) {
+export async function updateMyStoreShipping(
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) {
   try {
     const sellerId = req.user!.userId;
     const parsed = updateStoreShippingSchema.parse(req.body);

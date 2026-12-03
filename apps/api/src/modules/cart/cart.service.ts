@@ -46,7 +46,11 @@ export async function addToCart(userId: string, data: AddToCartInput) {
   return prisma.cartItem.upsert({
     where: { cartId_variantId: { cartId: cart.id, variantId: data.variantId } },
     update: { quantity: nextQuantity },
-    create: { cartId: cart.id, variantId: data.variantId, quantity: data.quantity },
+    create: {
+      cartId: cart.id,
+      variantId: data.variantId,
+      quantity: data.quantity,
+    },
   });
 }
 
@@ -81,13 +85,22 @@ export async function getCart(userId: string) {
   });
 }
 
-export async function updateCartItem(userId: string, itemId: string, quantity: number) {
-  const cart = await prisma.cart.findUnique({ where: { userId }, select: { id: true } });
+export async function updateCartItem(
+  userId: string,
+  itemId: string,
+  quantity: number,
+) {
+  const cart = await prisma.cart.findUnique({
+    where: { userId },
+    select: { id: true },
+  });
   if (!cart) throw new Error("CART_NOT_FOUND");
 
   const item = await prisma.cartItem.findUnique({
     where: { id: itemId },
-    include: { variant: { include: { product: { include: { store: true } } } } },
+    include: {
+      variant: { include: { product: { include: { store: true } } } },
+    },
   });
   if (!item || item.cartId !== cart.id) throw new Error("ITEM_NOT_FOUND");
   await assertPurchasableVariant(item.variantId, quantity);
@@ -96,16 +109,25 @@ export async function updateCartItem(userId: string, itemId: string, quantity: n
 }
 
 export async function removeCartItem(userId: string, itemId: string) {
-  const cart = await prisma.cart.findUnique({ where: { userId }, select: { id: true } });
+  const cart = await prisma.cart.findUnique({
+    where: { userId },
+    select: { id: true },
+  });
   if (!cart) throw new Error("CART_NOT_FOUND");
 
-  const item = await prisma.cartItem.findUnique({ where: { id: itemId }, select: { cartId: true } });
+  const item = await prisma.cartItem.findUnique({
+    where: { id: itemId },
+    select: { cartId: true },
+  });
   if (!item || item.cartId !== cart.id) throw new Error("ITEM_NOT_FOUND");
   return prisma.cartItem.delete({ where: { id: itemId } });
 }
 
 export async function clearCart(userId: string) {
-  const cart = await prisma.cart.findUnique({ where: { userId }, select: { id: true } });
+  const cart = await prisma.cart.findUnique({
+    where: { userId },
+    select: { id: true },
+  });
   if (!cart) return;
   await prisma.cartItem.deleteMany({ where: { cartId: cart.id } });
 }

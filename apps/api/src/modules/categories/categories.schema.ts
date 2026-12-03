@@ -1,14 +1,29 @@
 import { z } from "zod";
 
 export const categoryIconSchema = z.enum([
-  "Sofa", "Lamp", "Flower2", "Utensils", "BedDouble",
-  "Trees", "LayoutGrid", "Frame", "Shapes", "Armchair",
+  "Sofa",
+  "Lamp",
+  "Flower2",
+  "Utensils",
+  "BedDouble",
+  "Trees",
+  "LayoutGrid",
+  "Frame",
+  "Shapes",
+  "Armchair",
 ]);
 
 export const createCategorySchema = z.object({
   name: z.string().trim().min(1, "Category name is required").max(80),
-  slug: z.string().trim().min(1, "Category slug is required").max(100)
-    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers, and hyphens"),
+  slug: z
+    .string()
+    .trim()
+    .min(1, "Category slug is required")
+    .max(100)
+    .regex(
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+      "Use lowercase letters, numbers, and hyphens",
+    ),
   icon: categoryIconSchema,
   imageUrl: z.url().optional().nullable(),
 });

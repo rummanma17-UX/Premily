@@ -17,5 +17,15 @@ productsRouter.get("/:storeSlug/products/:productSlug", getProduct);
 productsRouter.get("/:slug", getProduct);
 productsRouter.get("/", listProducts);
 productsRouter.post("/", requireAuth, requireRole("SELLER"), addProduct);
-productsRouter.patch("/:productId", requireAuth, requireRole("SELLER"), updateProduct);
-productsRouter.delete("/:productId", requireAuth, requireRole("SELLER"), deleteProduct);
+productsRouter.patch(
+  "/:productId",
+  requireAuth,
+  requireRole("SELLER"),
+  updateProduct,
+);
+productsRouter.delete(
+  "/:productId",
+  requireAuth,
+  requireRole("SELLER"),
+  deleteProduct,
+);

@@ -219,7 +219,9 @@ export async function updateAdminOrderStatus(
     }
 
     const target = input.status;
-    const isCOD = order.payments.some((payment) => payment.method === "CASH_ON_DELIVERY");
+    const isCOD = order.payments.some(
+      (payment) => payment.method === "CASH_ON_DELIVERY",
+    );
     if (!canAdminTransitionOrder(order.status, target, order.payments)) {
       throw new Error("INVALID_STATUS_TRANSITION");
     }
@@ -321,7 +323,10 @@ export async function listAdminStores(page = 1, limit = 20) {
   };
 }
 
-export async function setStoreMartStatus(storeId: string, isPremilyMart: boolean) {
+export async function setStoreMartStatus(
+  storeId: string,
+  isPremilyMart: boolean,
+) {
   return prisma.store.update({
     where: { id: storeId },
     data: { isPremilyMart },

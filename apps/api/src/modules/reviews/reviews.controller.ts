@@ -7,7 +7,11 @@ import {
   replyToReview,
 } from "./reviews.service.js";
 
-export async function addReview(req: AuthRequest, res: Response, next: NextFunction) {
+export async function addReview(
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) {
   try {
     const productId = req.params.productId as string;
     if (!productId) {
@@ -25,7 +29,9 @@ export async function addReview(req: AuthRequest, res: Response, next: NextFunct
         return;
       }
       if (err.message === "ALREADY_REVIEWED") {
-        res.status(409).json({ error: "You have already reviewed this product" });
+        res
+          .status(409)
+          .json({ error: "You have already reviewed this product" });
         return;
       }
     }
@@ -33,7 +39,11 @@ export async function addReview(req: AuthRequest, res: Response, next: NextFunct
   }
 }
 
-export async function listProductReviews(req: Request, res: Response, next: NextFunction) {
+export async function listProductReviews(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
   try {
     const productId = req.params.productId as string;
     if (!productId) {
@@ -41,7 +51,10 @@ export async function listProductReviews(req: Request, res: Response, next: Next
       return;
     }
     const page = Math.max(1, parseInt(req.query.page as string) || 1);
-    const limit = Math.min(50, Math.max(1, parseInt(req.query.limit as string) || 10));
+    const limit = Math.min(
+      50,
+      Math.max(1, parseInt(req.query.limit as string) || 10),
+    );
 
     const result = await getProductReviews(productId, page, limit);
     res.json(result);
@@ -50,7 +63,11 @@ export async function listProductReviews(req: Request, res: Response, next: Next
   }
 }
 
-export async function addSellerReply(req: AuthRequest, res: Response, next: NextFunction) {
+export async function addSellerReply(
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) {
   try {
     const reviewId = req.params.reviewId as string;
     if (!reviewId) {
@@ -68,7 +85,11 @@ export async function addSellerReply(req: AuthRequest, res: Response, next: Next
         return;
       }
       if (err.message === "UNAUTHORIZED") {
-        res.status(403).json({ error: "You can only reply to reviews of your own products" });
+        res
+          .status(403)
+          .json({
+            error: "You can only reply to reviews of your own products",
+          });
         return;
       }
     }

@@ -1,5 +1,8 @@
 import { prisma } from "../../lib/prisma.js";
-import type { CreateProductInput, UpdateProductInput } from "./products.schema.js";
+import type {
+  CreateProductInput,
+  UpdateProductInput,
+} from "./products.schema.js";
 
 const productInclude = {
   variants: true,
@@ -20,7 +23,10 @@ const publicStoreSelect = {
   homeDistrict: true,
 };
 
-export async function createProduct(sellerId: string, data: CreateProductInput) {
+export async function createProduct(
+  sellerId: string,
+  data: CreateProductInput,
+) {
   const store = await prisma.store.findUnique({
     where: { sellerId },
     select: { id: true },
@@ -61,20 +67,30 @@ export async function updateProduct(
 ) {
   const current = await prisma.product.findFirst({
     where: { id: productId, store: { sellerId } },
-    include: { variants: { orderBy: { createdAt: "asc" } }, images: { orderBy: { position: "asc" } } },
+    include: {
+      variants: { orderBy: { createdAt: "asc" } },
+      images: { orderBy: { position: "asc" } },
+    },
   });
 
   if (!current) throw new Error("PRODUCT_NOT_FOUND");
 
   const productData: Record<string, unknown> = {};
-  for (const key of ["name", "slug", "description", "categoryId", "status"] as const) {
+  for (const key of [
+    "name",
+    "slug",
+    "description",
+    "categoryId",
+    "status",
+  ] as const) {
     if (input[key] !== undefined) productData[key] = input[key];
   }
 
   const firstVariant = current.variants[0];
   const variantData: Record<string, unknown> = {};
   if (input.price !== undefined) variantData.price = input.price;
-  if (input.compareAtPrice !== undefined) variantData.compareAtPrice = input.compareAtPrice;
+  if (input.compareAtPrice !== undefined)
+    variantData.compareAtPrice = input.compareAtPrice;
   if (input.stock !== undefined) variantData.stock = input.stock;
   if (input.size !== undefined) variantData.size = input.size;
   if (input.color !== undefined) variantData.color = input.color;
@@ -86,7 +102,10 @@ export async function updateProduct(
 
     if (Object.keys(variantData).length > 0) {
       if (!firstVariant) throw new Error("PRODUCT_VARIANT_NOT_FOUND");
-      await tx.productVariant.update({ where: { id: firstVariant.id }, data: variantData });
+      await tx.productVariant.update({
+        where: { id: firstVariant.id },
+        data: variantData,
+      });
     }
 
     if (input.imageUrl !== undefined) {
@@ -98,7 +117,12 @@ export async function updateProduct(
         });
       } else {
         await tx.productImage.create({
-          data: { productId: current.id, url: input.imageUrl, altText: input.name ?? current.name, position: 0 },
+          data: {
+            productId: current.id,
+            url: input.imageUrl,
+            altText: input.name ?? current.name,
+            position: 0,
+          },
         });
       }
     }
@@ -199,11 +223,14 @@ export async function getAllProducts(options: ProductFilterOptions = {}) {
     category: true,
     store: { select: publicStoreSelect },
   };
-  const sortByPrice = options.sort === "price_asc" || options.sort === "price_desc";
+  const sortByPrice =
+    options.sort === "price_asc" || options.sort === "price_desc";
   const orderBy =
-    options.sort === "rating" ? { avgRating: "desc" as const } :
-    options.sort === "popular" ? { salesCount: "desc" as const } :
-    { createdAt: "desc" as const };
+    options.sort === "rating"
+      ? { avgRating: "desc" as const }
+      : options.sort === "popular"
+        ? { salesCount: "desc" as const }
+        : { createdAt: "desc" as const };
 
   const [matchingProducts, total] = await Promise.all([
     prisma.product.findMany({
@@ -221,11 +248,13 @@ export async function getAllProducts(options: ProductFilterOptions = {}) {
       const prices = product.variants.map((variant) => Number(variant.price));
       return prices.length ? Math.min(...prices) : Number.POSITIVE_INFINITY;
     };
-    products = [...matchingProducts].sort((a, b) =>
-      options.sort === "price_asc"
-        ? minimumPrice(a) - minimumPrice(b)
-        : minimumPrice(b) - minimumPrice(a),
-    ).slice(skip, skip + limit);
+    products = [...matchingProducts]
+      .sort((a, b) =>
+        options.sort === "price_asc"
+          ? minimumPrice(a) - minimumPrice(b)
+          : minimumPrice(b) - minimumPrice(a),
+      )
+      .slice(skip, skip + limit);
   }
 
   return {

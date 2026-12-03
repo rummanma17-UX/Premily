@@ -137,7 +137,8 @@ export async function updateStoreProfile(
   if (input.logoUrl !== undefined) data.logoUrl = input.logoUrl || null;
   if (input.bannerUrl !== undefined) data.bannerUrl = input.bannerUrl || null;
   if (input.primaryColor !== undefined) data.primaryColor = input.primaryColor;
-  if (input.tradeLicenseNo !== undefined) data.tradeLicenseNo = input.tradeLicenseNo;
+  if (input.tradeLicenseNo !== undefined)
+    data.tradeLicenseNo = input.tradeLicenseNo;
   if (input.nidNumber !== undefined) data.nidNumber = input.nidNumber;
 
   return prisma.store.update({

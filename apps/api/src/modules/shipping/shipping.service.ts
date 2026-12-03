@@ -1,9 +1,15 @@
 import { prisma } from "../../lib/prisma.js";
-import type { CalculateShippingInput, UpdateStoreShippingInput } from "./shipping.schema.js";
 import { calculateShippingRate } from "./shipping-rate.js";
+import type {
+  CalculateShippingInput,
+  UpdateStoreShippingInput,
+} from "./shipping.schema.js";
 
 export async function getDistrictsList() {
-  return prisma.districtShipping.findMany({ where: { isActive: true }, orderBy: { districtName: "asc" } });
+  return prisma.districtShipping.findMany({
+    where: { isActive: true },
+    orderBy: { districtName: "asc" },
+  });
 }
 
 export async function calculateShippingRates(input: CalculateShippingInput) {
@@ -20,8 +26,15 @@ export async function calculateShippingRates(input: CalculateShippingInput) {
       },
     }),
     prisma.districtShipping.findFirst({
-      where: { districtName: { equals: destination, mode: "insensitive" }, isActive: true },
-      select: { baseCost: true, estimatedDaysMin: true, estimatedDaysMax: true },
+      where: {
+        districtName: { equals: destination, mode: "insensitive" },
+        isActive: true,
+      },
+      select: {
+        baseCost: true,
+        estimatedDaysMin: true,
+        estimatedDaysMax: true,
+      },
     }),
   ]);
 
@@ -46,20 +59,35 @@ export async function calculateShippingRates(input: CalculateShippingInput) {
 
   return {
     destinationDistrict: input.destinationDistrict,
-    totalShippingCost: breakdown.reduce((total, item) => total + item.shippingCost, 0),
+    totalShippingCost: breakdown.reduce(
+      (total, item) => total + item.shippingCost,
+      0,
+    ),
     stores: breakdown,
   };
 }
 
-export async function updateStoreShipping(sellerId: string, input: UpdateStoreShippingInput) {
-  const store = await prisma.store.findUnique({ where: { sellerId }, select: { id: true } });
+export async function updateStoreShipping(
+  sellerId: string,
+  input: UpdateStoreShippingInput,
+) {
+  const store = await prisma.store.findUnique({
+    where: { sellerId },
+    select: { id: true },
+  });
   if (!store) throw new Error("STORE_NOT_FOUND");
   return prisma.store.update({
     where: { id: store.id },
     data: {
-      ...(input.homeDistrict !== undefined && { homeDistrict: input.homeDistrict }),
-      ...(input.insideDistrictCost !== undefined && { insideDistrictCost: input.insideDistrictCost }),
-      ...(input.outsideDistrictCost !== undefined && { outsideDistrictCost: input.outsideDistrictCost }),
+      ...(input.homeDistrict !== undefined && {
+        homeDistrict: input.homeDistrict,
+      }),
+      ...(input.insideDistrictCost !== undefined && {
+        insideDistrictCost: input.insideDistrictCost,
+      }),
+      ...(input.outsideDistrictCost !== undefined && {
+        outsideDistrictCost: input.outsideDistrictCost,
+      }),
     },
   });
 }

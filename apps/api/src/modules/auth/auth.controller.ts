@@ -8,12 +8,17 @@ import { loginUser, registerUser } from "./auth.service.js";
 const AUTH_COOKIE_OPTIONS = {
   httpOnly: true,
   secure: env.NODE_ENV === "production",
-  sameSite: env.NODE_ENV === "production" ? "none" as const : "lax" as const,
+  sameSite:
+    env.NODE_ENV === "production" ? ("none" as const) : ("lax" as const),
   maxAge: 7 * 24 * 60 * 60 * 1000,
   path: "/",
 };
 
-export async function register(req: Request, res: Response, next: NextFunction) {
+export async function register(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
   try {
     const parsed = registerSchema.parse(req.body);
     const { user, token } = await registerUser(parsed);

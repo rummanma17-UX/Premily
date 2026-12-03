@@ -1,5 +1,8 @@
 import { prisma } from "../../lib/prisma.js";
-import type { CreateCategoryInput, UpdateCategoryInput } from "./categories.schema.js";
+import type {
+  CreateCategoryInput,
+  UpdateCategoryInput,
+} from "./categories.schema.js";
 
 export async function getAllCategories() {
   return prisma.category.findMany({

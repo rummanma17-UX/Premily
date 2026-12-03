@@ -8,7 +8,11 @@ import {
   updateStoreProfile,
 } from "./stores.service.js";
 
-export async function getStore(req: Request, res: Response, next: NextFunction) {
+export async function getStore(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
   try {
     const slug = req.params.slug as string;
     if (!slug) {
@@ -26,7 +30,11 @@ export async function getStore(req: Request, res: Response, next: NextFunction) 
   }
 }
 
-export async function listStoreProducts(req: Request, res: Response, next: NextFunction) {
+export async function listStoreProducts(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
   try {
     const slug = req.params.slug as string;
     if (!slug) {
@@ -34,7 +42,10 @@ export async function listStoreProducts(req: Request, res: Response, next: NextF
       return;
     }
     const page = Math.max(1, parseInt(req.query.page as string) || 1);
-    const limit = Math.min(50, Math.max(1, parseInt(req.query.limit as string) || 20));
+    const limit = Math.min(
+      50,
+      Math.max(1, parseInt(req.query.limit as string) || 20),
+    );
     const categoryId = req.query.category as string | undefined;
     const search = req.query.q as string | undefined;
 
@@ -50,7 +61,11 @@ export async function listStoreProducts(req: Request, res: Response, next: NextF
   }
 }
 
-export async function getMine(req: AuthRequest, res: Response, next: NextFunction) {
+export async function getMine(
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) {
   try {
     const sellerId = req.user!.userId;
     const store = await getMyStore(sellerId);
@@ -64,7 +79,11 @@ export async function getMine(req: AuthRequest, res: Response, next: NextFunctio
   }
 }
 
-export async function updateMine(req: AuthRequest, res: Response, next: NextFunction) {
+export async function updateMine(
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) {
   try {
     const sellerId = req.user!.userId;
     const parsed = updateStoreProfileSchema.parse(req.body);

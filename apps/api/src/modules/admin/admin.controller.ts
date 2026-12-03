@@ -1,4 +1,4 @@
-import type { NextFunction, Request, Response } from "express";
+import type { NextFunction, Response } from "express";
 import type { AuthRequest } from "../../middleware/auth.js";
 import {
   adminOrderQuerySchema,
@@ -120,7 +120,10 @@ export async function listStores(
 ) {
   try {
     const page = Math.max(1, parseInt(req.query.page as string) || 1);
-    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit as string) || 20));
+    const limit = Math.min(
+      100,
+      Math.max(1, parseInt(req.query.limit as string) || 20),
+    );
     const result = await listAdminStores(page, limit);
     res.json(result);
   } catch (err) {

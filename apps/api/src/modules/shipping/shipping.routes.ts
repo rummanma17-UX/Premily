@@ -10,4 +10,9 @@ export const shippingRouter: RouterType = Router();
 
 shippingRouter.get("/districts", getDistricts);
 shippingRouter.post("/calculate", calculateShipping);
-shippingRouter.put("/store", requireAuth, requireRole("SELLER"), updateMyStoreShipping);
+shippingRouter.put(
+  "/store",
+  requireAuth,
+  requireRole("SELLER"),
+  updateMyStoreShipping,
+);

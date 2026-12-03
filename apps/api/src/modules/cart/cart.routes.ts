@@ -1,6 +1,12 @@
 import { Router, type Router as RouterType } from "express";
 import { requireAuth } from "../../middleware/auth.js";
-import { addItem, clear, removeItem, updateItem, viewCart } from "./cart.controller.js";
+import {
+  addItem,
+  clear,
+  removeItem,
+  updateItem,
+  viewCart,
+} from "./cart.controller.js";
 
 export const cartRouter: RouterType = Router();
 cartRouter.use(requireAuth);
