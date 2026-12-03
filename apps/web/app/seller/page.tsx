@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+import { DistrictPicker } from "@/components/DistrictPicker";
 import { BANGLADESH_DISTRICTS } from "@/lib/bangladesh-districts";
 import {
   StoreService,
@@ -108,7 +109,8 @@ export default function SellerPanelPage() {
   const [outsideCost, setOutsideCost] = useState(0);
   const [districtOverrides, setDistrictOverrides] = useState<StoreRecord["districtOverrides"]>([]);
   const [newOverrideDistrict, setNewOverrideDistrict] = useState("Gazipur");
-  const [newOverrideRate, setNewOverrideRate] = useState(90);
+  // Keep the editable input as text so clearing it does not coerce it to 0.
+  const [newOverrideRate, setNewOverrideRate] = useState("90");
 
   // Verification form state (AGENT.md Point 3)
   const [tradeLicense, setTradeLicense] = useState("");
@@ -185,12 +187,25 @@ export default function SellerPanelPage() {
 
   const handleAddOverride = () => {
     if (!newOverrideDistrict) return;
+
+    if (newOverrideRate.trim() === "") {
+      alert("Enter a shipping rate before adding the override.");
+      return;
+    }
+
+    const rate = Number(newOverrideRate);
+    if (!Number.isFinite(rate) || rate < 0) {
+      alert("Enter a valid shipping rate of 0 or more.");
+      return;
+    }
+
     const exists = districtOverrides.some((d) => d.district === newOverrideDistrict);
     if (exists) {
       alert("This district already has a custom rate override.");
       return;
     }
-    const updated = [...districtOverrides, { district: newOverrideDistrict, rate: Number(newOverrideRate) }];
+
+    const updated = [...districtOverrides, { district: newOverrideDistrict, rate }];
     setDistrictOverrides(updated);
   };
 
@@ -894,20 +909,14 @@ export default function SellerPanelPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="space-y-1.5">
-                <label className="font-semibold text-dark block">
-                  Home Base District
-                </label>
-                <select
+                <DistrictPicker
+                  label="Home Base District"
                   value={homeDistrict}
-                  onChange={(e) => setHomeDistrict(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-border-gold bg-cream/40 text-dark outline-none focus:border-deep"
-                >
-                  {BANGLADESH_DISTRICTS.map((d) => (
-                    <option key={d.name} value={d.name}>
-                      {d.name} ({d.division} Division)
-                    </option>
-                  ))}
-                </select>
+                  onChange={setHomeDistrict}
+                  districts={BANGLADESH_DISTRICTS}
+                  placeholder="Select your home district"
+                  className="w-full"
+                />
                 <span className="text-[10px] text-muted block">
                   Your warehouse or store pickup point.
                 </span>
@@ -956,25 +965,26 @@ export default function SellerPanelPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <select
+                <DistrictPicker
                   value={newOverrideDistrict}
-                  onChange={(e) => setNewOverrideDistrict(e.target.value)}
-                  className="px-3 py-2 rounded-xl border border-border-gold bg-white outline-none"
-                >
-                  {BANGLADESH_DISTRICTS.map((d) => (
-                    <option key={d.name} value={d.name}>
-                      {d.name}
-                    </option>
-                  ))}
-                </select>
+                  onChange={setNewOverrideDistrict}
+                  districts={BANGLADESH_DISTRICTS}
+                  className="w-full sm:w-56"
+                  placeholder="Choose district"
+                />
 
                 <div className="flex items-center border border-border-gold rounded-xl px-2.5 py-1.5 bg-white">
                   <span className="text-muted mr-1 font-semibold">৳</span>
                   <input
                     type="number"
+                    min="0"
+                    step="1"
+                    inputMode="numeric"
                     value={newOverrideRate}
-                    onChange={(e) => setNewOverrideRate(Number(e.target.value))}
-                    className="w-20 outline-none font-semibold text-dark"
+                    onChange={(e) => setNewOverrideRate(e.target.value)}
+                    aria-label="Custom shipping rate in taka"
+                    placeholder="Rate"
+                    className="w-20 min-w-0 outline-none font-semibold text-dark"
                   />
                 </div>
 
