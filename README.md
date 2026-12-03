@@ -161,6 +161,52 @@ The Express application is defined in `apps/api/src/app.ts`, while `apps/api/src
 - **Money representation:** Use decimal database types for monetary values rather than floating-point types.
 - **Incremental development:** Features should be implemented, tested, and understood before expanding the system.
 
+## GitHub Commit Message Convention
+
+PREMILY follows the [Conventional Commits](https://www.conventionalcommits.org/) specification to maintain clear, consistent, and meaningful commit history.
+
+### Commit Message Structure
+
+```text
+<type>(<scope>): <short description>
+```
+
+
+| Type | Purpose | Example |
+|---|---|---|
+| `feat` | Introduces a new feature or user-facing functionality. | `feat(cart): add quantity selector` |
+| `fix` | Fixes a bug or incorrect behavior. | `fix(auth): resolve token expiration issue` |
+| `docs` | Adds or updates documentation. | `docs(readme): update installation guide` |
+| `style` | Makes formatting or stylistic changes without affecting code behavior. | `style(web): format login component` |
+| `refactor` | Restructures code without changing its external behavior. | `refactor(api): simplify user fetch logic` |
+| `perf` | Improves application performance or efficiency. | `perf(db): optimize product lookup query` |
+| `test` | Adds, updates, or fixes automated tests. | `test(auth): add login unit tests` |
+| `build` | Changes build tools, dependencies, or build configuration. | `build: upgrade React dependency` |
+| `ci` | Updates continuous integration or deployment workflows. | `ci: add automated testing workflow` |
+| `chore` | Performs routine maintenance that does not directly affect application functionality. | `chore: update gitignore` |
+
+### Commit Message Guidelines
+
+- Use the imperative mood: `add`, `update`, `fix`, `remove` — not `added`, `updated`, or `fixed`.
+- Keep the description concise and specific.
+- Use lowercase for the type and description.
+- Separate the type and description with a colon and a space.
+- Use a scope when it helps identify the affected area.
+- Avoid vague messages such as `update`, `changes`, or `fix stuff`.
+- Use `!` after the type or scope for breaking changes, and explain the change in the commit body.
+
+### Examples
+
+```bash
+feat(products): add product filtering
+fix(orders): prevent duplicate checkout requests
+refactor(api): centralize error handling
+test(shipping): cover delivery rate calculation
+ci: add PostgreSQL integration tests
+```
+
+**Note:** The scope is optional. Breaking changes should be clearly documented following the Conventional Commits specification.
+
 ## Documentation
 
 - [Backend documentation](apps/api/README.md)
