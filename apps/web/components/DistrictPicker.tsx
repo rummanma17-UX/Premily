@@ -60,14 +60,19 @@ export function DistrictPicker({
   useEffect(() => {
     if (!open) return;
 
+    const dismiss = () => {
+      setOpen(false);
+      setQuery("");
+    };
+
     const handleDocumentClick = (event: MouseEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) {
-        close();
+        dismiss();
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close();
+      if (event.key === "Escape") dismiss();
     };
 
     document.addEventListener("click", handleDocumentClick);
@@ -99,7 +104,7 @@ export function DistrictPicker({
           <MapPin className="size-4 shrink-0 text-deep" aria-hidden="true" />
           <span className="min-w-0">
             <span className={`block truncate font-semibold ${value ? "text-dark" : "text-muted"}`}>
-              {selectedDistrict?.name ?? value ?? placeholder}
+              {selectedDistrict?.name || value || placeholder}
             </span>
             {selectedDistrict?.division && (
               <span className="block truncate text-[10px] text-muted">
