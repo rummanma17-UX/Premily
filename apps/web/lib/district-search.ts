@@ -1,3 +1,8 @@
+const DIVISION_SEARCH_ALIASES: Record<string, string[]> = {
+  "Barishal": ["Barisal"],
+  "Chattogram": ["Chittagong"],
+};
+
 const DISTRICT_SEARCH_ALIASES: Record<string, string[]> = {
   "Barishal": ["Barisal"],
   "Bogura": ["Bogra"],
@@ -27,21 +32,22 @@ export function matchesDistrictSearch(
   division: string | undefined,
   query: string,
 ): boolean {
+  const ignoredTerms = new Set(["district", "districts", "division", "zila", "zillah"]);
   const terms = query
     .trim()
-    .toLocaleLowerCase()
     .split(/\s+/)
-    .filter((term) => !["district", "districts", "division", "zila", "zillah"].includes(term))
     .map(normalizeDistrictSearchText)
-    .filter(Boolean);
+    .filter((term) => term && !ignoredTerms.has(term));
 
   if (terms.length === 0) return true;
 
   const aliases = DISTRICT_SEARCH_ALIASES[districtName] ?? [];
+  const divisionAliases = division ? DIVISION_SEARCH_ALIASES[division] ?? [] : [];
   const searchableText = [
     districtName,
     division ?? "",
     ...aliases,
+    ...divisionAliases,
   ]
     .map(normalizeDistrictSearchText)
     .join(" ");
