@@ -136,11 +136,10 @@ body {
   color: var(--color-dark);
 }
 
-/* Focus outline for form inputs & buttons */
-input:focus-visible, 
-select:focus-visible, 
-textarea:focus-visible, 
+/* Remove the default square focus outline site-wide */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--color-deep);
-  outline-offset: 2px;
+  outline: none;
 }
