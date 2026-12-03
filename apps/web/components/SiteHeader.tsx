@@ -140,10 +140,23 @@ export function SiteHeader() {
     window.addEventListener("premily_cart_change", handleCartUpdate);
     window.addEventListener("storage", loadUser);
 
-    const handlePointerDown = (event: PointerEvent) => {
+    return () => {
+      window.removeEventListener("premily_auth_change", loadUser);
+      window.removeEventListener("premily_cart_change", handleCartUpdate);
+      window.removeEventListener("storage", loadUser);
+      window.clearTimeout(initialCartSync);
+    };
+  }, []);
+
+  // Only listen while a popup is open. Dismiss on click (after the target
+  // control's own onClick), so outside taps do not interfere with interactions.
+  useEffect(() => {
+    if (!menuOpen && !deliveryOpen) return;
+
+    const handleDocumentClick = (event: MouseEvent) => {
       const target = event.target as Node;
 
-      if (menuRef.current && !menuRef.current.contains(target)) {
+      if (menuOpen && menuRef.current && !menuRef.current.contains(target)) {
         setMenuOpen(false);
       }
 
@@ -152,7 +165,7 @@ export function SiteHeader() {
         desktopDeliveryButtonRef.current?.contains(target) ||
         mobileDeliveryButtonRef.current?.contains(target);
 
-      if (!clickedInsideDeliverySelector) {
+      if (deliveryOpen && !clickedInsideDeliverySelector) {
         setDeliveryOpen(false);
         setDistrictQuery("");
       }
@@ -166,18 +179,14 @@ export function SiteHeader() {
       }
     };
 
-    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("click", handleDocumentClick);
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      window.removeEventListener("premily_auth_change", loadUser);
-      window.removeEventListener("premily_cart_change", handleCartUpdate);
-      window.removeEventListener("storage", loadUser);
-      window.clearTimeout(initialCartSync);
-      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("click", handleDocumentClick);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [menuOpen, deliveryOpen]);
 
   useEffect(() => {
     if (deliveryOpen) {
