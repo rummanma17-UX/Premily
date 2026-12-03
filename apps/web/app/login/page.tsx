@@ -333,7 +333,7 @@ function LoginContent() {
                     value={loginIdentifier}
                     onChange={(e) => setLoginIdentifier(e.target.value)}
                     placeholder="Phone or Email"
-                    className="w-full text-xs sm:text-sm outline-none bg-transparent text-dark placeholder:text-muted/60"
+                    className="w-full text-xs sm:text-sm !outline-none bg-transparent text-dark placeholder:text-muted/60"
                   />
                 </div>
                 <span className="text-[10px] text-muted">
@@ -360,7 +360,7 @@ function LoginContent() {
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full text-xs sm:text-sm outline-none bg-transparent text-dark placeholder:text-muted/60"
+                    className="w-full text-xs sm:text-sm !outline-none bg-transparent text-dark placeholder:text-muted/60"
                   />
                   <button
                     type="button"
@@ -457,7 +457,7 @@ function LoginContent() {
                     value={signupName}
                     onChange={(e) => setSignupName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full text-xs sm:text-sm outline-none bg-transparent text-dark placeholder:text-muted/60"
+                    className="w-full text-xs sm:text-sm !outline-none bg-transparent text-dark placeholder:text-muted/60"
                   />
                 </div>
               </div>
@@ -474,7 +474,7 @@ function LoginContent() {
                     value={signupIdentifier}
                     onChange={(e) => setSignupIdentifier(e.target.value)}
                     placeholder="01XXXXXXXXX"
-                    className="w-full text-xs sm:text-sm outline-none bg-transparent text-dark placeholder:text-muted/60"
+                    className="w-full text-xs sm:text-sm !outline-none bg-transparent text-dark placeholder:text-muted/60"
                   />
                 </div>
                 <span className="text-[10px] text-muted">
@@ -494,7 +494,7 @@ function LoginContent() {
                     value={signupPassword}
                     onChange={(e) => setSignupPassword(e.target.value)}
                     placeholder="Minimum 6 characters"
-                    className="w-full text-xs sm:text-sm outline-none bg-transparent text-dark placeholder:text-muted/60"
+                    className="w-full text-xs sm:text-sm !outline-none bg-transparent text-dark placeholder:text-muted/60"
                   />
                   <button
                     type="button"
@@ -656,7 +656,7 @@ function LoginContent() {
                 value={forgotEmail}
                 onChange={(e) => setForgotEmail(e.target.value)}
                 placeholder="017xxxxxxxx or name@email.com"
-                className="w-full border border-border-gold rounded-xl p-2.5 outline-none focus:border-deep"
+                className="w-full border border-border-gold rounded-xl p-2.5 !outline-none focus:border-deep"
               />
               <div className="flex justify-end gap-2 pt-2">
                 <button
