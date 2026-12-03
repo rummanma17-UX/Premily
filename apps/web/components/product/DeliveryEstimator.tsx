@@ -55,7 +55,7 @@ export function DeliveryEstimator({ store }: { store: StoreSummary }) {
       setDistrictQuery("");
     };
 
-    const handlePointerDown = (event: PointerEvent) => {
+    const handleDocumentClick = (event: MouseEvent) => {
       if (!selectorRef.current?.contains(event.target as Node)) {
         dismissSelector();
       }
@@ -67,11 +67,12 @@ export function DeliveryEstimator({ store }: { store: StoreSummary }) {
       }
     };
 
-    document.addEventListener("pointerdown", handlePointerDown);
+    // Let the tapped control receive its click before dismissing this picker.
+    document.addEventListener("click", handleDocumentClick);
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("click", handleDocumentClick);
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isChanging]);
