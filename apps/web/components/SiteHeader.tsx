@@ -6,6 +6,7 @@ import { apiFetch } from "@/lib/api";
 import { CartService } from "@/lib/cart-service";
 import type { DistrictShippingInfo } from "@/types";
 import {
+  Check,
   ChevronDown,
   ExternalLink,
   Languages,
@@ -17,6 +18,7 @@ import {
   SlidersHorizontal,
   Store,
   UserRound,
+  X,
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -58,6 +60,7 @@ export function SiteHeader() {
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
   const [deliveryOpen, setDeliveryOpen] = useState(false);
+  const [districtQuery, setDistrictQuery] = useState("");
   const [districts, setDistricts] = useState<DistrictShippingInfo[]>([]);
 
   // Initialize state directly from localStorage to prevent synchronous setState in useEffect
@@ -67,6 +70,38 @@ export function SiteHeader() {
     getServerDeliveryDistrictSnapshot,
   );
   const menuRef = useRef<HTMLDivElement>(null);
+  const deliveryPopoverRef = useRef<HTMLDivElement>(null);
+  const desktopDeliveryButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileDeliveryButtonRef = useRef<HTMLButtonElement>(null);
+  const districtSearchRef = useRef<HTMLInputElement>(null);
+
+  const closeDeliverySelector = () => {
+    setDeliveryOpen(false);
+    setDistrictQuery("");
+  };
+
+  const filteredDistricts = districts.filter((district) => {
+    const query = districtQuery.trim().toLocaleLowerCase();
+    return (
+      !query ||
+      district.districtName.toLocaleLowerCase().includes(query) ||
+      district.division.toLocaleLowerCase().includes(query)
+    );
+  });
+
+  const selectedDistrictInfo = districts.find(
+    (district) => district.districtName === selectedDistrict,
+  );
+
+  const selectDeliveryDistrict = (districtName: string) => {
+    try {
+      localStorage.setItem("premily_delivery_district", districtName);
+      window.dispatchEvent(new Event("premily_delivery_change"));
+      closeDeliverySelector();
+    } catch (error) {
+      console.error("Unable to save delivery district:", error);
+    }
+  };
 
   useEffect(() => {
     const loadUser = async () => {
@@ -105,21 +140,50 @@ export function SiteHeader() {
     window.addEventListener("premily_cart_change", handleCartUpdate);
     window.addEventListener("storage", loadUser);
 
-    const handleClickOutside = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+
+      if (menuRef.current && !menuRef.current.contains(target)) {
         setMenuOpen(false);
       }
+
+      const clickedInsideDeliverySelector =
+        deliveryPopoverRef.current?.contains(target) ||
+        desktopDeliveryButtonRef.current?.contains(target) ||
+        mobileDeliveryButtonRef.current?.contains(target);
+
+      if (!clickedInsideDeliverySelector) {
+        setDeliveryOpen(false);
+        setDistrictQuery("");
+      }
     };
-    document.addEventListener("mousedown", handleClickOutside);
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setDeliveryOpen(false);
+        setDistrictQuery("");
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
       window.removeEventListener("premily_auth_change", loadUser);
       window.removeEventListener("premily_cart_change", handleCartUpdate);
       window.removeEventListener("storage", loadUser);
       window.clearTimeout(initialCartSync);
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
+
+  useEffect(() => {
+    if (deliveryOpen) {
+      districtSearchRef.current?.focus();
+    }
+  }, [deliveryOpen]);
 
   const handleLogout = async () => {
     try {
@@ -191,8 +255,14 @@ export function SiteHeader() {
           {/* Delivery district selector */}
           <button
             type="button"
-            onClick={() => setDeliveryOpen((open) => !open)}
+            ref={desktopDeliveryButtonRef}
+            onClick={() => {
+              if (deliveryOpen) closeDeliverySelector();
+              else setDeliveryOpen(true);
+            }}
             aria-expanded={deliveryOpen}
+            aria-controls="delivery-district-popover"
+            aria-haspopup="dialog"
             aria-label="Choose delivery district"
             className="hidden cursor-pointer items-center gap-2 rounded-xl border border-gold/40 px-3 py-1.5 transition hover:bg-cream md:flex"
           >
@@ -201,7 +271,9 @@ export function SiteHeader() {
               <span className="block text-[10px] text-muted">Deliver to</span>
               <span className="block text-sm font-semibold text-dark">
                 {selectedDistrict}{" "}
-                <ChevronDown className="ml-1 inline size-3" />
+                <ChevronDown
+                  className={`ml-1 inline size-3 transition-transform ${deliveryOpen ? "rotate-180" : ""}`}
+                />
               </span>
             </span>
           </button>
@@ -385,75 +457,147 @@ export function SiteHeader() {
         {/* Sub-header District Delivery Notice for Mobile */}
         <button
           type="button"
-          onClick={() => setDeliveryOpen((open) => !open)}
+          ref={mobileDeliveryButtonRef}
+          onClick={() => {
+            if (deliveryOpen) closeDeliverySelector();
+            else setDeliveryOpen(true);
+          }}
           aria-expanded={deliveryOpen}
+          aria-controls="delivery-district-popover"
+          aria-haspopup="dialog"
+          aria-label="Choose delivery district"
           className="flex w-full items-center gap-1 border-t border-border-gold/40 bg-cream px-4 py-2 text-left text-xs text-muted md:hidden"
         >
           <MapPin className="size-3.5 text-deep" aria-hidden="true" />
           <span>Deliver to:</span>
           <b className="text-dark">{selectedDistrict}</b>
-          <ChevronDown className="size-3 text-deep" />
+          <ChevronDown
+            className={`size-3 text-deep transition-transform ${deliveryOpen ? "rotate-180" : ""}`}
+          />
         </button>
         {deliveryOpen && (
-          <div className="absolute left-4 right-4 top-full z-50 rounded-xl border border-border-gold bg-white p-4 shadow-xl md:left-44 md:right-auto md:w-80">
-            <label
-              htmlFor="header-delivery-district"
-              className="mb-2 block text-xs font-semibold text-dark"
-            >
-              Select delivery district
-            </label>
-            <select
-              id="header-delivery-district"
-              value={selectedDistrict}
-              onChange={(event) => {
-                const district = event.target.value;
+          <div
+            ref={deliveryPopoverRef}
+            id="delivery-district-popover"
+            role="dialog"
+            aria-label="Choose delivery district"
+            className="absolute left-4 right-4 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-border-gold/70 bg-white shadow-2xl md:left-44 md:right-auto md:w-[410px]"
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-border-gold/50 bg-cream/50 px-4 py-4">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-deep shadow-xs">
+                  <MapPin className="size-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <h2 className="text-sm font-bold text-dark">Delivery location</h2>
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
+                    Choose a district to see its delivery estimate.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={closeDeliverySelector}
+                aria-label="Close district selector"
+                className="grid size-8 shrink-0 place-items-center rounded-lg text-muted transition hover:bg-white hover:text-dark"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            </div>
 
-                localStorage.setItem("premily_delivery_district", district);
+            <div className="p-4">
+              <label htmlFor="delivery-district-search" className="sr-only">
+                Search districts
+              </label>
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
+                  aria-hidden="true"
+                />
+                <input
+                  ref={districtSearchRef}
+                  id="delivery-district-search"
+                  type="search"
+                  value={districtQuery}
+                  onChange={(event) => setDistrictQuery(event.target.value)}
+                  autoComplete="off"
+                  placeholder="Search district or division…"
+                  className="w-full rounded-xl border border-border-gold/70 bg-white py-2.5 pl-9 pr-3 text-sm text-dark outline-none transition placeholder:text-muted/80 focus:border-deep focus:ring-2 focus:ring-deep/10"
+                />
+              </div>
 
-                window.dispatchEvent(new Event("premily_delivery_change"));
+              <div className="mb-2 mt-3 flex items-center justify-between gap-3">
+                <span className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+                  Bangladesh districts
+                </span>
+                <span className="text-[10px] tabular-nums text-muted">
+                  {filteredDistricts.length} of {districts.length}
+                </span>
+              </div>
 
-                setDeliveryOpen(false);
-              }}
-              className="w-full cursor-pointer rounded-xl border border-border-gold bg-cream/50 px-3 py-2.5 text-sm text-dark outline-none focus:border-deep"
-            >
-              {districts.map((district) => (
-                <option
-                  key={district.districtName}
-                  value={district.districtName}
-                >
-                  {district.districtName} · {district.division}
-                </option>
-              ))}
-            </select>
-            {districts.length === 0 && (
-              <p className="mt-2 text-[11px] text-muted">
-                Loading available districts…
-              </p>
-            )}
-            {districts.find(
-              (district) => district.districtName === selectedDistrict,
-            ) && (
-              <p className="mt-2 text-[11px] text-muted">
-                Estimated delivery:{" "}
-                {
-                  districts.find(
-                    (district) => district.districtName === selectedDistrict,
-                  )!.estimatedDaysMin
-                }
-                –
-                {
-                  districts.find(
-                    (district) => district.districtName === selectedDistrict,
-                  )!.estimatedDaysMax
-                }{" "}
-                days · ৳
-                {Number(
-                  districts.find(
-                    (district) => district.districtName === selectedDistrict,
-                  )!.baseCost,
-                ).toLocaleString("en-BD")}
-              </p>
-            )}
+              <div className="grid max-h-64 grid-cols-1 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2">
+                {districts.length === 0 ? (
+                  <p className="col-span-full rounded-xl bg-cream/60 px-3 py-5 text-center text-xs text-muted">
+                    Loading available districts…
+                  </p>
+                ) : filteredDistricts.length > 0 ? (
+                  filteredDistricts.map((district) => {
+                    const isSelected = district.districtName === selectedDistrict;
+
+                    return (
+                      <button
+                        key={district.districtName}
+                        type="button"
+                        onClick={() => selectDeliveryDistrict(district.districtName)}
+                        aria-pressed={isSelected}
+                        className={`group flex min-h-14 items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition ${
+                          isSelected
+                            ? "border-deep bg-cream shadow-xs"
+                            : "border-transparent hover:border-border-gold/70 hover:bg-cream/60"
+                        }`}
+                      >
+                        <span className="min-w-0">
+                          <span className={`block truncate text-sm font-semibold ${
+                            isSelected ? "text-deep" : "text-dark"
+                          }`}>
+                            {district.districtName}
+                          </span>
+                          <span className="mt-0.5 block truncate text-[10px] text-muted">
+                            {district.division} Division
+                          </span>
+                        </span>
+                        {isSelected && (
+                          <Check
+                            className="size-4 shrink-0 text-deep"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    );
+                  })
+                ) : (
+                  <p className="col-span-full rounded-xl bg-cream/60 px-3 py-5 text-center text-xs text-muted">
+                    No districts match “{districtQuery}”.
+                  </p>
+                )}
+              </div>
+
+              {selectedDistrictInfo && (
+                <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-cream/70 px-3 py-2.5">
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
+                      Estimated delivery to {selectedDistrict}
+                    </p>
+                    <p className="mt-0.5 text-xs font-semibold text-dark">
+                      {selectedDistrictInfo.estimatedDaysMin}–{selectedDistrictInfo.estimatedDaysMax} days
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-sm font-bold tabular-nums text-deep">
+                    ৳{Number(selectedDistrictInfo.baseCost).toLocaleString("en-BD")}
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
         )}
       </header>
