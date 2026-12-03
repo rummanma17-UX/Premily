@@ -109,7 +109,8 @@ export default function SellerPanelPage() {
   const [outsideCost, setOutsideCost] = useState(0);
   const [districtOverrides, setDistrictOverrides] = useState<StoreRecord["districtOverrides"]>([]);
   const [newOverrideDistrict, setNewOverrideDistrict] = useState("Gazipur");
-  const [newOverrideRate, setNewOverrideRate] = useState(90);
+  // Keep the editable input as text so clearing it does not coerce it to 0.
+  const [newOverrideRate, setNewOverrideRate] = useState("90");
 
   // Verification form state (AGENT.md Point 3)
   const [tradeLicense, setTradeLicense] = useState("");
@@ -186,12 +187,25 @@ export default function SellerPanelPage() {
 
   const handleAddOverride = () => {
     if (!newOverrideDistrict) return;
+
+    if (newOverrideRate.trim() === "") {
+      alert("Enter a shipping rate before adding the override.");
+      return;
+    }
+
+    const rate = Number(newOverrideRate);
+    if (!Number.isFinite(rate) || rate < 0) {
+      alert("Enter a valid shipping rate of 0 or more.");
+      return;
+    }
+
     const exists = districtOverrides.some((d) => d.district === newOverrideDistrict);
     if (exists) {
       alert("This district already has a custom rate override.");
       return;
     }
-    const updated = [...districtOverrides, { district: newOverrideDistrict, rate: Number(newOverrideRate) }];
+
+    const updated = [...districtOverrides, { district: newOverrideDistrict, rate }];
     setDistrictOverrides(updated);
   };
 
@@ -963,9 +977,14 @@ export default function SellerPanelPage() {
                   <span className="text-muted mr-1 font-semibold">৳</span>
                   <input
                     type="number"
+                    min="0"
+                    step="1"
+                    inputMode="numeric"
                     value={newOverrideRate}
-                    onChange={(e) => setNewOverrideRate(Number(e.target.value))}
-                    className="w-20 outline-none font-semibold text-dark"
+                    onChange={(e) => setNewOverrideRate(e.target.value)}
+                    aria-label="Custom shipping rate in taka"
+                    placeholder="Rate"
+                    className="w-20 min-w-0 outline-none font-semibold text-dark"
                   />
                 </div>
 
