@@ -325,7 +325,7 @@ function LoginContent() {
                 <label className="font-semibold text-dark block">
                   Mobile Number or Email *
                 </label>
-                <div className="flex items-center border border-border-gold rounded-xl px-3 py-2.5 bg-white focus-within:bg-white focus-within:border-deep transition">
+                <div className="flex items-center border border-border-gold rounded-xl px-3 py-2.5 bg-cream/30 focus-within:bg-white transition">
                   <Phone className="w-4 h-4 text-deep mr-2.5 shrink-0" />
                   <input
                     required
@@ -352,7 +352,7 @@ function LoginContent() {
                     Forgot password?
                   </button>
                 </div>
-                <div className="flex items-center border border-border-gold rounded-xl px-3 py-2.5 bg-white focus-within:bg-white focus-within:border-deep transition">
+                <div className="flex items-center border border-border-gold rounded-xl px-3 py-2.5 bg-cream/30 focus-within:bg-white transition">
                   <Lock className="w-4 h-4 text-deep mr-2.5 shrink-0" />
                   <input
                     required
@@ -449,7 +449,7 @@ function LoginContent() {
 
               <div className="space-y-1.5">
                 <label className="font-semibold text-dark block">Full Name *</label>
-                <div className="flex items-center border border-border-gold rounded-xl px-3 py-2.5 bg-white focus-within:bg-white focus-within:border-deep transition">
+                <div className="flex items-center border border-border-gold rounded-xl px-3 py-2.5 bg-cream/30 focus-within:bg-white transition">
                   <User className="w-4 h-4 text-deep mr-2.5 shrink-0" />
                   <input
                     required
@@ -466,7 +466,7 @@ function LoginContent() {
                 <label className="font-semibold text-dark block">
                   Mobile Number *
                 </label>
-                <div className="flex items-center border border-border-gold rounded-xl px-3 py-2.5 bg-white focus-within:bg-white focus-within:border-deep transition">
+                <div className="flex items-center border border-border-gold rounded-xl px-3 py-2.5 bg-cream/30 focus-within:bg-white transition">
                   <Phone className="w-4 h-4 text-deep mr-2.5 shrink-0" />
                   <input
                     required
@@ -486,7 +486,7 @@ function LoginContent() {
                 <label className="font-semibold text-dark block">
                   Create Password *
                 </label>
-                <div className="flex items-center border border-border-gold rounded-xl px-3 py-2.5 bg-white focus-within:bg-white focus-within:border-deep transition">
+                <div className="flex items-center border border-border-gold rounded-xl px-3 py-2.5 bg-cream/30 focus-within:bg-white transition">
                   <Lock className="w-4 h-4 text-deep mr-2.5 shrink-0" />
                   <input
                     required
