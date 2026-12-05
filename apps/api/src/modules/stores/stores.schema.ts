@@ -19,7 +19,10 @@ export const updateStoreProfileSchema = z
       .optional(),
     tradeLicenseNo: z.string().trim().max(50).optional(),
     nidNumber: z.string().trim().max(30).optional(),
+    // Sellers may request verification, but only admins can approve it.
+    verificationStatus: z.literal("PENDING").optional(),
   })
+  .strict()
   .refine((value) => Object.keys(value).length > 0, {
     message: "At least one store field must be provided",
   });
