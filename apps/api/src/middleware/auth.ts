@@ -50,7 +50,7 @@ export async function requireAuth(
     } else {
       sessionId = randomUUID();
       await prisma.userSession.create({
-        data: { id: sessionId, userId: user.id, userAgent: req.get("user-agent") ?? null, ipAddress: req.ip, expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) },
+        data: { id: sessionId, userId: user.id, userAgent: req.get("user-agent") ?? null, ipAddress: req.ip ?? null, expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) },
       });
     }
 
