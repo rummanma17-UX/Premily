@@ -6,6 +6,7 @@ export interface AuthRequest extends Request {
   user?: {
     userId: string;
     role: "CUSTOMER" | "SELLER" | "ADMIN";
+    sessionId: string;
   };
 }
 
@@ -33,8 +34,10 @@ export async function requireAuth(
       return;
     }
 
-    // Always use the database role, not a potentially stale JWT role.
-    req.user = { userId: user.id, role: user.role };
+    const session = await prisma.userSession.findFirst({ where: { id: tokenPayload.sessionId, userId: user.id, revokedAt: null, expiresAt: { gt: new Date() } }, select: { id: true } });
+    if (!session) { res.clearCookie("token", { path: "/" }); res.status(401).json({ error: "Session expired or signed out" }); return; }
+    await prisma.userSession.update({ where: { id: session.id }, data: { lastActiveAt: new Date() } });
+    req.user = { userId: user.id, role: user.role, sessionId: session.id };
     next();
   } catch (error) {
     if (error instanceof Error && error.name === "JsonWebTokenError") {
