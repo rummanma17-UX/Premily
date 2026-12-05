@@ -48,7 +48,17 @@ export async function updateAccountProfile(userId: string, input: UpdateProfileI
 export async function updateAccountPreferences(userId: string, input: UpdatePreferencesInput) {
   return prisma.user.update({
     where: { id: userId },
-    data: input,
+    data: {
+      ...(input.emailOrderUpdates !== undefined
+        ? { emailOrderUpdates: input.emailOrderUpdates }
+        : {}),
+      ...(input.smsOrderUpdates !== undefined
+        ? { smsOrderUpdates: input.smsOrderUpdates }
+        : {}),
+      ...(input.marketingEmails !== undefined
+        ? { marketingEmails: input.marketingEmails }
+        : {}),
+    },
     select: {
       emailOrderUpdates: true,
       smsOrderUpdates: true,
@@ -187,11 +197,15 @@ export async function updateAccountAddress(
       });
     }
 
-    const { isDefault, ...fields } = input;
+    const { isDefault } = input;
     return tx.userAddress.update({
       where: { id: addressId },
       data: {
-        ...fields,
+        ...(input.fullName !== undefined ? { fullName: input.fullName } : {}),
+        ...(input.phoneNumber !== undefined ? { phoneNumber: input.phoneNumber } : {}),
+        ...(input.district !== undefined ? { district: input.district } : {}),
+        ...(input.thana !== undefined ? { thana: input.thana } : {}),
+        ...(input.streetAddress !== undefined ? { streetAddress: input.streetAddress } : {}),
         ...(isDefault !== undefined ? { isDefault } : {}),
       },
     });
