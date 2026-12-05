@@ -1,85 +1,105 @@
-# Backend Feature Modules
+# API Feature Modules
 
-This directory contains the Premily API's feature-based modules.
+This directory groups API code by business capability. The goal is to keep the routes, validation, request handling, and business operations for a feature close together instead of scattering them across global controller, service, and route directories.
 
-Each module groups code for a particular business capability. This keeps related behavior together as the application grows.
+## Current modules
 
-## Current Modules
-
-| Module | Responsibility |
+| Directory | Responsibility |
 |---|---|
-| `admin/` | Administrative operations |
-| `auth/` | Authentication-related endpoints and logic |
-| `campaigns/` | Campaign-related endpoints and logic  |
+| `account/` | Authenticated account and profile operations |
+| `admin/` | Administrative workflows |
+| `auth/` | Registration, login, and authentication flows |
+| `campaigns/` | Campaign and promotion operations |
 | `cart/` | Shopping cart operations |
 | `categories/` | Product category operations |
-| `orders/` | Order-related operations |
-| `products/` | Product-related operations |
-| `reviews/` | Review-related operations |
-| `shipping/` | Shipping-related operations |
-| `stores/` | Store-related operations |
+| `orders/` | Checkout and order lifecycle operations |
+| `products/` | Product catalog and product management |
+| `reviews/` | Product review operations |
+| `shipping/` | Shipping and delivery-rate operations |
+| `stores/` | Seller stores and store management |
 
-The table describes each module's intended responsibility, not a guarantee that every feature is complete.
+These names describe the current module boundaries. They do not imply that every workflow is complete or that every endpoint is public.
 
-## Module File Responsibilities
+## Typical module layout
 
-A typical module follows this structure:
+A module may look like this:
 
 ```text
 feature/
 ├── feature.routes.ts
 ├── feature.controller.ts
 ├── feature.service.ts
-└── feature.schema.ts
+├── feature.schema.ts
+└── feature.utils.ts
 ```
+
+The exact files vary by feature. Add a layer when it clarifies a real responsibility; do not create empty files just to make every module look identical.
 
 ### Routes
 
-Define HTTP endpoints and connect them to controllers. Routes are also an appropriate place to attach route-level middleware.
+Declare HTTP methods and paths, connect handlers, and attach middleware that applies to the route. Keep route definitions focused on HTTP composition.
 
 ### Controllers
 
-Handle HTTP-specific concerns: read request data, call the appropriate service, and send the response.
-
-Controllers should avoid accumulating business logic.
+Translate HTTP requests into service calls and translate results or errors into HTTP responses. Controllers should not become the home for complex business rules.
 
 ### Services
 
-Contain the application's business operations and coordinate data access through Prisma when necessary.
+Implement business workflows and coordinate persistence through Prisma. This is generally where domain rules, transaction boundaries, and multi-step operations belong.
 
 ### Schemas
 
-Define the expected shape of incoming data and validate it before the relevant operation proceeds.
+Define and validate the shape of untrusted request data at the API boundary. Validation does not replace authorization or business-rule checks.
 
 ### Utilities
 
-Some modules may include additional files for reusable feature-specific logic, such as authentication helpers.
+Hold feature-local helper logic that is reused within that feature. Move code into shared infrastructure only when it is genuinely shared across features.
 
-## Typical Request Flow
+## Request lifecycle
 
 ```text
-HTTP Request
-    ↓
-Route and middleware
-    ↓
+HTTP request
+    |
+    v
+Express middleware
+    |
+    v
+Feature route (+ route-level authorization)
+    |
+    v
 Controller
-    ↓
-Service
-    ↓
-Prisma / Database
-    ↓
-Service → Controller → HTTP Response
+    |
+    v
+Service / domain rules
+    |
+    v
+Prisma client
+    |
+    v
+PostgreSQL
+    |
+    v
+Controller response
 ```
 
-Not every operation must use every layer, but responsibilities should remain clear.
+The exact path depends on the endpoint. Some handlers may be simpler, but the boundaries should remain understandable.
 
-## Design Principles
+## Shared code outside modules
 
-- Keep feature-specific code inside its feature directory.
-- Keep shared infrastructure in `config/`, `lib/`, and `middleware/`.
-- Validate untrusted input at the API boundary.
-- Enforce authentication and authorization on protected operations.
-- Keep database constraints and business rules consistent.
-- Test successful requests, invalid input, missing resources, and unauthorized access.
+- `src/config/`: environment and application configuration.
+- `src/lib/`: shared infrastructure such as the Prisma client.
+- `src/middleware/`: cross-feature middleware such as authentication and centralized error handling.
+- `src/app.ts`: application-wide middleware and router mounting.
 
-When adding a new feature, follow the existing module conventions and document meaningful deviations.
+## Adding or changing a feature
+
+1. Find the closest existing module and follow its conventions.
+2. Define the endpoint and request contract.
+3. Validate incoming data before using it.
+4. Enforce authentication, ownership, and role permissions on the server where required.
+5. Put business rules and multi-step persistence logic in the service layer.
+6. Use database constraints and transactions where correctness requires them.
+7. Test successful behavior, invalid input, missing resources, and unauthorized access.
+8. Update the relevant documentation when route contracts or module responsibilities change.
+
+Prefer explicit, testable responsibilities over rigidly enforcing a file template.

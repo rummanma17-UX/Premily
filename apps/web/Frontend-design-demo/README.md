@@ -1,17 +1,25 @@
 # Frontend Design Prototypes
 
-This directory contains standalone HTML files used as visual references while designing the Premily frontend.
+This directory contains standalone HTML prototypes used as visual references for Premily's web interface.
 
 ## Purpose
 
-These files help explore layout, visual hierarchy, and interface ideas before or during implementation in the Next.js application.
+Prototypes are useful for exploring visual direction, layout, spacing, typography, component states, and responsive behavior before transferring a design into the Next.js application.
 
-They are static HTML prototypes. They are not automatically connected to the backend, and their presence does not mean the corresponding functionality is implemented in the live application.
+They are static HTML documents. They are not connected to the production API, application routing, authentication, or frontend state, and they should not be described as implemented features.
 
-## Viewing the Prototypes
+## View a prototype
 
-Open a prototype HTML file in a browser to inspect its design.
+Open the relevant `.html` file directly in a browser. No Next.js development server is required for a standalone HTML prototype unless that particular prototype explicitly depends on external resources.
 
-When implementing a design, transfer the relevant layout and styling into the appropriate Next.js page or reusable component under `apps/web/`.
+## Move a design into the application
 
-Keep the production application's routing, data fetching, authentication, validation, and state management in the actual application code rather than treating a static prototype as a working feature.
+When implementing a prototype:
+
+1. Identify the corresponding page or reusable component under `apps/web/`.
+2. Recreate the design using the application's React components and styling system.
+3. Connect real application data and API behavior; do not leave hard-coded prototype content in the live interface.
+4. Preserve responsive behavior, accessibility, and loading, empty, and error states.
+5. Verify the result in the running Next.js application.
+
+Keep prototypes clearly separated from production components so a static mockup cannot be mistaken for a working feature.

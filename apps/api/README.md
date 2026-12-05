@@ -1,36 +1,35 @@
 # Premily API
 
-The Premily API is the backend application for the Premily e-commerce platform. It provides HTTP endpoints, authentication middleware, feature modules, validation, and database access.
+The API is the server-side application for Premily. It exposes HTTP endpoints for account, catalog, cart, order, store, shipping, review, campaign, and administrative workflows. It is built with Express 5 and TypeScript and persists application data in PostgreSQL through Prisma.
 
-## Technology Stack
+> The API is under active development. A mounted route is not proof that every operation, authorization rule, edge case, or integration is production-ready.
 
-- Node.js and TypeScript
+## Technology
+
+- Node.js and TypeScript (ES modules)
 - Express 5
-- PostgreSQL 17
-- Prisma 7
-- PostgreSQL driver adapter: `@prisma/adapter-pg`
-- Zod for environment configuration and request validation
-- JWT and Argon2 for authentication-related functionality
+- PostgreSQL
+- Prisma 7 and `@prisma/adapter-pg`
+- Zod
+- JWT and Argon2
+- `tsx` for development and test execution
 
-## Directory Structure
+## Source layout
 
 ```text
 apps/api/
 ├── prisma/
-│   ├── migrations/
-│   ├── schema.prisma
-│   └── seed.ts
+│   ├── migrations/              # Versioned database migrations
+│   ├── schema.prisma            # Database schema
+│   └── seed.ts                  # Development seed script
 ├── scripts/
-│   └── copy-prisma-client.mjs
+│   └── copy-prisma-client.mjs   # Build-time generated-client copy
 ├── src/
-│   ├── config/
-│   │   └── env.ts
-│   ├── lib/
-│   │   └── prisma.ts
-│   ├── middleware/
-│   │   ├── auth.ts
-│   │   └── error-handler.ts
+│   ├── config/                  # Environment configuration
+│   ├── lib/                     # Shared infrastructure (Prisma client)
+│   ├── middleware/              # Authentication and error handling
 │   ├── modules/
+│   │   ├── account/
 │   │   ├── admin/
 │   │   ├── auth/
 │   │   ├── campaigns/
@@ -41,136 +40,138 @@ apps/api/
 │   │   ├── reviews/
 │   │   ├── shipping/
 │   │   └── stores/
-│   ├── app.ts
-│   └── index.ts
-├── prisma.config.ts
-├── package.json
-└── tsconfig.json
+│   ├── app.ts                   # Express configuration and route mounting
+│   └── index.ts                 # HTTP server entry point
+└── tests/                       # API tests
 ```
 
 ## Prerequisites
 
-- Node.js
+- Node.js 20.9 or later
 - pnpm
-- Docker-compatible environment
-- PostgreSQL configured through the project's environment variables
+- Docker-compatible runtime for the local database
 
-## Environment Configuration
+Install workspace dependencies from the repository root:
 
-Copy `.env.example` to `.env` inside `apps/api/`.
+```bash
+pnpm install
+```
 
-The example file defines:
+## Environment configuration
+
+Copy `apps/api/.env.example` to `apps/api/.env` and review each value:
 
 | Variable | Purpose |
 |---|---|
-| `PORT` | Port on which the API listens |
+| `PORT` | HTTP server port (defaults to the example's `4000`) |
 | `NODE_ENV` | Runtime environment |
 | `DATABASE_URL` | PostgreSQL connection string |
-| `JWT_SECRET` | Secret used for JWT-related operations |
+| `JWT_SECRET` | Secret used for JWT signing and verification |
+| `WEB_ORIGIN` | Allowed web origin(s); the application parses a comma-separated list |
+| `ALLOW_DEMO_SEED_RESET` | Explicit opt-in guard for the seed script's reset behavior |
 
-Use strong, private values for secrets. Do not commit `.env` files or production credentials.
+Never commit `.env` files or real secrets. Values prefixed with `NEXT_PUBLIC_` belong to the web application, not the API.
 
-## Database Setup
+## Database setup
 
-Start the local PostgreSQL service from the repository root:
+The repository's Compose configuration starts the local PostgreSQL service. Run from the repository root:
 
 ```bash
 docker compose up -d
 ```
 
-From the repository root, apply pending development migrations:
+Apply pending development migrations:
 
 ```bash
 pnpm --filter api exec prisma migrate dev
 ```
 
-The Prisma schema is located at `prisma/schema.prisma`, and migration history is stored in `prisma/migrations/`.
+The Prisma schema is `apps/api/prisma/schema.prisma`; migration history is in `apps/api/prisma/migrations/`. Review migration changes before applying them to a shared or production database.
 
-## Development Commands
+## Development and build commands
 
-Run these commands from the repository root.
+Run from the repository root:
 
-Start the API in development mode:
+| Command | Purpose |
+|---|---|
+| `pnpm --filter api dev` | Run the API with `tsx watch` |
+| `pnpm --filter api build` | Generate Prisma Client, compile TypeScript, and copy generated client output |
+| `pnpm --filter api start` | Run the compiled server |
+| `pnpm --filter api prisma:generate` | Generate Prisma Client |
+| `pnpm --filter api seed` | Run the seed script |
+| `pnpm --filter api test` | Run the configured API test suite |
+| `pnpm --filter api test:integration` | Run the security integration test |
 
-```bash
-pnpm --filter api dev
-```
+The build script's client-copy step is tied to the current Prisma generator output and compiled layout. Revisit it if either changes.
 
-Build the backend:
+## Application entry points
 
-```bash
-pnpm --filter api build
-```
+- `src/index.ts` imports the Express application and starts listening on the configured port.
+- `src/app.ts` configures CORS, JSON parsing, cookie parsing, feature routers, the health endpoint, 404 handling, and the error handler.
+- `src/config/env.ts` centralizes environment parsing and validation.
+- `src/lib/prisma.ts` provides the shared Prisma client.
+- `src/middleware/` contains cross-cutting request middleware.
+- `src/modules/` contains feature-specific API code.
 
-Start the compiled backend:
+## HTTP route groups
 
-```bash
-pnpm --filter api start
-```
+The route prefixes below are mounted in `src/app.ts`:
 
-The default API port is `4000`.
-
-## Build Process
-
-The current build script performs three operations:
-
-1. `prisma generate` generates Prisma Client from the schema.
-2. `tsc` compiles the TypeScript source.
-3. `node scripts/copy-prisma-client.mjs` copies the generated Prisma Client into the compiled output directory.
-
-The copy step is required by the current custom Prisma output configuration. If the Prisma generator output or deployment layout changes, review this step and test the production build again.
-
-## Application Entry Points
-
-- `src/app.ts`: configures Express, middleware, route mounting, and error handling.
-- `src/index.ts`: starts the HTTP server.
-- `src/config/env.ts`: centralizes environment configuration.
-- `src/lib/prisma.ts`: creates the shared Prisma Client instance.
-- `src/middleware/`: contains shared HTTP middleware.
-- `src/modules/`: contains feature-specific backend functionality.
-
-## HTTP Endpoints
-
-The Express application currently mounts these route groups:
-
-| Prefix | Responsibility |
+| Prefix | Module / responsibility |
 |---|---|
 | `/api/auth` | Authentication |
+| `/api/account` | Account operations |
 | `/api/categories` | Category operations |
-| `/api/products` | Product operations |
+| `/api/products` | Product catalog |
 | `/api/cart` | Shopping cart |
-| `/api/orders` | Orders |
+| `/api/orders` | Orders and checkout-related operations |
 | `/api/admin` | Administrative operations |
-| `/api/me` | Current authenticated user |
+| `/api/shipping` | Shipping operations |
+| `/api/reviews` | Product reviews |
+| `/api/stores` | Store and seller operations |
+| `/api/campaigns` | Campaigns and promotions |
+| `/api/me` | Current authenticated user (protected endpoint) |
 
-The health endpoint is:
+Health check:
 
 ```http
 GET /health
 ```
 
-Expected successful response:
+Successful response:
 
 ```json
-{
-  "status": "ok"
-}
+{ "status": "ok" }
 ```
 
-A route being mounted does not mean every operation, permission rule, or error case has been fully tested.
+The route table documents mount points, not every nested endpoint or its access requirements. Check the relevant route and service files for the current contract.
 
-## Feature Module Convention
+## Feature-module convention
 
-A feature module may contain:
+A feature module commonly separates:
 
-- `*.routes.ts`: registers endpoints and middleware.
-- `*.controller.ts`: translates HTTP requests into application operations.
-- `*.service.ts`: implements business logic and data access workflows.
-- `*.schema.ts`: defines request validation schemas.
-- `*.utils.ts`: contains supporting feature-specific utilities where needed.
+- **Routes** (`*.routes.ts`): endpoint definitions and route-level middleware.
+- **Controllers** (`*.controller.ts`): HTTP request/response handling.
+- **Services** (`*.service.ts`): business operations and persistence workflows.
+- **Schemas** (`*.schema.ts`): request validation.
+- **Utilities**: supporting logic when a feature needs it.
 
-Read [`src/modules/README.md`](src/modules/README.md) for the reasoning behind this organization.
+Not every module must contain every file. See [the module architecture guide](src/modules/README.md).
 
-## Current Limitations
+## Tests
 
-Premily is under active development. Review the implementation and tests before relying on any endpoint in production. Authentication, authorization, validation, database behavior, and operational security require verification as the application evolves.
+The API package currently configures tests for shipping rates, order policies, schema validation, and security integration. Run:
+
+```bash
+pnpm --filter api test
+```
+
+Integration tests may require a correctly configured database and environment. Read the test setup before running them against a non-disposable database.
+
+## Operational cautions
+
+- Keep secrets out of source control and browser-exposed environment variables.
+- Treat authentication and authorization as server-side responsibilities.
+- Review transaction boundaries, stock updates, payment verification, and order state transitions carefully.
+- Back up data before running destructive database or seed operations.
+- Verify migrations, tests, logging, rate limiting, and deployment configuration before production use.

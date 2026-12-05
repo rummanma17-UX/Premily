@@ -1,40 +1,42 @@
 # Applications
 
-This directory contains the applications that make up Premily.
+Premily is organized as a pnpm workspace. The `apps/` directory contains the independently runnable web and API applications.
 
 ## Applications
 
-| Directory | Responsibility | Technology |
+| Directory | Responsibility | Main technologies |
 |---|---|---|
-| [`api/`](api/README.md) | Backend API, authentication, business logic, and database access | Express, TypeScript, Prisma |
-| [`web/`](web/README.md) | User-facing web application | Next.js, React, TypeScript |
+| [`api/`](api/README.md) | HTTP API, authentication, business rules, validation, and database access | Node.js, Express 5, TypeScript, Prisma, PostgreSQL |
+| [`web/`](web/README.md) | Storefront and customer, seller, and administrative web interfaces | Next.js App Router, React, TypeScript, Tailwind CSS |
 
-## Development
+## Install dependencies
 
-Both applications are managed through the repository's pnpm workspace.
-
-Install dependencies from the repository root:
+Run once from the repository root:
 
 ```bash
 pnpm install
 ```
 
-Start the backend:
+## Run both applications
+
+Start the API in one terminal:
 
 ```bash
 pnpm --filter api dev
 ```
 
-Start the frontend in a separate terminal:
+Start the web application in another terminal:
 
 ```bash
 pnpm --filter web dev
 ```
 
-See each application's README for environment configuration, database setup, and additional commands.
+The API defaults to port `4000`; the web application defaults to port `3000`. Configure the API environment and local database before using backend-dependent features.
 
-## Architecture
+## Application boundary
 
-The frontend communicates with the backend over HTTP. The backend owns database access and server-side business logic.
+The web application is an HTTP client of the API. The API is responsible for trusted business logic, authorization, validation, and persistence. Do not rely on frontend checks to protect API operations.
 
-Application-specific dependencies and configuration should remain in their respective directories. Shared workspace configuration belongs at the repository root.
+Application-specific dependencies, scripts, and environment files belong in each application's directory. Workspace-level configuration and shared commands belong at the repository root.
+
+See the individual READMEs for environment variables, database setup, scripts, and implementation details.

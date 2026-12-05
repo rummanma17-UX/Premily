@@ -1,62 +1,76 @@
 # Premily Web
 
-The Premily web application is the frontend of the Premily e-commerce platform. It uses Next.js App Router, React, and TypeScript.
+The web application is Premily's Next.js frontend. It uses the App Router and contains the storefront alongside customer, seller, and administrative interfaces.
 
-## Technology Stack
+## Technology
 
-- Next.js
-- React
+- Next.js 16
+- React 19
 - TypeScript
-- Tailwind CSS
-- Lucide React icons
+- Tailwind CSS 4
+- Lucide React
+- Native Fetch API for HTTP requests
 
-## Directory Structure
+## Source layout
+
+The application is larger than the initial storefront pages. Its main directories are organized as follows:
 
 ```text
 apps/web/
 ├── app/
-│   ├── products/
-│   │   ├── page.tsx
-│   │   └── [slug]/
-│   │       └── page.tsx
+│   ├── [storeSlug]/       # Storefront routes
+│   ├── account/           # Customer account area
+│   ├── admin/             # Admin routes
+│   ├── api/               # Next.js route handlers
+│   ├── checkout/          # Checkout pages
+│   ├── login/             # Login pages
+│   ├── products/          # Product listing and detail routes
+│   ├── seller/            # Seller routes
+│   ├── global-error.tsx
 │   ├── globals.css
 │   ├── layout.tsx
+│   ├── not-found.tsx
 │   └── page.tsx
 ├── components/
-│   └── ProductCard.tsx
-├── lib/
-│   └── api.ts
-├── public/
-├── types/
-│   └── index.ts
-├── .env.local.example
+│   ├── admin/
+│   ├── badges/
+│   ├── cart/
+│   ├── checkout/
+│   ├── home/
+│   ├── orders/
+│   ├── product/
+│   ├── ui/
+│   └── shared components
+├── lib/                   # API client and domain utilities
+├── public/                # Static assets
+├── types/                 # Frontend TypeScript types
 ├── next.config.ts
 └── package.json
 ```
 
-## Prerequisites
+This is a navigational overview, not a complete file inventory. Follow the route and component imports to understand how a specific screen is assembled.
 
-Install Node.js and pnpm, then install dependencies from the repository root:
+## Prerequisites and installation
+
+Use Node.js 20.9 or later and pnpm. Install dependencies from the repository root:
 
 ```bash
 pnpm install
 ```
 
-## Environment Configuration
+## Environment configuration
 
-Copy `.env.local.example` to `.env.local` inside `apps/web/`.
-
-Configure:
+Copy `.env.local.example` to `.env.local` inside `apps/web/`:
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:4000
 ```
 
-This variable defines the base URL used by the frontend's API utility. Values prefixed with `NEXT_PUBLIC_` are exposed to browser-side code, so never put secrets in them.
+`NEXT_PUBLIC_API_URL` is the base URL used by the frontend API helper. Variables prefixed with `NEXT_PUBLIC_` are exposed to browser-side code. Never place private API keys, database credentials, or signing secrets in them.
 
 ## Development
 
-Start the frontend from the repository root:
+Start the app from the repository root:
 
 ```bash
 pnpm --filter web dev
@@ -64,41 +78,30 @@ pnpm --filter web dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Other Commands
-
-Run the production build:
+## Build and lint
 
 ```bash
 pnpm --filter web build
-```
-
-Start the production server after a successful build:
-
-```bash
 pnpm --filter web start
-```
-
-Run ESLint:
-
-```bash
 pnpm --filter web lint
 ```
 
-## API Integration
+Run `start` only after a successful production build.
 
-The shared API utility is located at `lib/api.ts`.
+## API communication
 
-It provides `apiFetch<T>()`, which:
+The shared API helper is in `lib/api.ts`. Inspect its current implementation before depending on details such as request options, cookie handling, error parsing, or caching behavior. The API server must be running and its origin must be allowed by the API's CORS configuration.
 
-- Builds a request URL from `NEXT_PUBLIC_API_URL` and the supplied path.
-- Uses the Fetch API.
-- Sets JSON request headers.
-- Disables fetch caching for these requests.
-- Throws an error for unsuccessful HTTP responses.
-- Returns the parsed JSON response.
+The frontend is not an authorization boundary. Protected operations must be authenticated and authorized by the API even when the corresponding UI is hidden.
 
-Ensure the backend is running and the API URL is configured correctly when developing features that depend on the API.
+## Next.js configuration
 
-## Development Status
+The current `next.config.ts` enables standalone output, configures a development origin, and sets the Turbopack root to the monorepo root. Review this file when changing local network access or deployment behavior.
 
-The frontend is under active development. Check the actual pages and components before assuming a feature is complete. The static HTML files in `Frontend-design-demo/` are design references and are separate from the Next.js application.
+## Design prototypes
+
+Static HTML references live in [`Frontend-design-demo/`](Frontend-design-demo/README.md). They are visual references only; they are not part of the Next.js runtime and do not automatically provide working application behavior.
+
+## Development status
+
+The frontend is under active development. Confirm a page's data flow, loading and error states, accessibility, responsive behavior, and API integration in the actual application before treating it as complete.
