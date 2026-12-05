@@ -323,7 +323,7 @@ export function SiteHeader() {
                   className="flex items-center gap-2 p-1.5 rounded-xl border border-border-gold hover:border-deep bg-cream/30 hover:bg-cream/60 transition cursor-pointer"
                 >
                   <div className="w-7 h-7 rounded-full bg-deep text-white font-bold grid place-items-center text-xs shrink-0 shadow-xs">
-                    {user.avatar ? (
+                    {user.avatarUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={user.avatar}
