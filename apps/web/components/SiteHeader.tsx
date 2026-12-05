@@ -15,6 +15,7 @@ import {
   MapPin,
   Search,
   ShoppingBag,
+  Settings,
   ShoppingCart,
   SlidersHorizontal,
   Store,
@@ -52,7 +53,7 @@ type AuthUser = {
   phone?: string | null;
   email?: string | null;
   role?: "CUSTOMER" | "SELLER" | "ADMIN";
-  avatar?: string;
+  avatarUrl?: string | null;
 };
 
 export function SiteHeader() {
@@ -322,10 +323,10 @@ export function SiteHeader() {
                   className="flex items-center gap-2 p-1.5 rounded-xl border border-border-gold hover:border-deep bg-cream/30 hover:bg-cream/60 transition cursor-pointer"
                 >
                   <div className="w-7 h-7 rounded-full bg-deep text-white font-bold grid place-items-center text-xs shrink-0 shadow-xs">
-                    {user.avatar ? (
+                    {user.avatarUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={user.avatar}
+                        src={user.avatarUrl!}
                         alt={user.name}
                         className="w-full h-full rounded-full object-cover"
                       />
@@ -393,6 +394,15 @@ export function SiteHeader() {
                           <span>PREMILY Superadmin Panel</span>
                         </Link>
                       )}
+
+                      <Link
+                        href="/account"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center gap-2 px-4 py-2 hover:bg-cream text-dark"
+                      >
+                        <Settings className="w-4 h-4 text-muted" />
+                        <span>Account Settings</span>
+                      </Link>
 
                       <Link
                         href="/account/orders"

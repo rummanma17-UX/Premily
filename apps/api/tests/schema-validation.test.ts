@@ -22,4 +22,5 @@ test("payment proof normalizes transaction IDs and validates sender phone",()=>{
 test("seller cannot self-verify a store",()=>{
  assert.equal(updateStoreProfileSchema.safeParse({verificationStatus:"PENDING"}).success,true);
  assert.equal(updateStoreProfileSchema.safeParse({verificationStatus:"VERIFIED"}).success,false);
+ assert.equal(updateStoreProfileSchema.safeParse({displayName:"Valid Store",verificationStatus:"VERIFIED"}).success,false);
 });
