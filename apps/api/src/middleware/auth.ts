@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { NextFunction, Request, Response } from "express";
 import { prisma } from "../lib/prisma.js";
 import { verifyToken } from "../modules/auth/auth.utils.js";
@@ -34,10 +35,26 @@ export async function requireAuth(
       return;
     }
 
-    const session = await prisma.userSession.findFirst({ where: { id: tokenPayload.sessionId, userId: user.id, revokedAt: null, expiresAt: { gt: new Date() } }, select: { id: true } });
-    if (!session) { res.clearCookie("token", { path: "/" }); res.status(401).json({ error: "Session expired or signed out" }); return; }
-    await prisma.userSession.update({ where: { id: session.id }, data: { lastActiveAt: new Date() } });
-    req.user = { userId: user.id, role: user.role, sessionId: session.id };
+    let sessionId = tokenPayload.sessionId;
+    if (sessionId) {
+      const session = await prisma.userSession.findFirst({
+        where: { id: sessionId, userId: user.id, revokedAt: null, expiresAt: { gt: new Date() } },
+        select: { id: true },
+      });
+      if (!session) {
+        res.clearCookie("token", { path: "/" });
+        res.status(401).json({ error: "Session expired or signed out" });
+        return;
+      }
+      await prisma.userSession.update({ where: { id: session.id }, data: { lastActiveAt: new Date() } });
+    } else {
+      sessionId = randomUUID();
+      await prisma.userSession.create({
+        data: { id: sessionId, userId: user.id, userAgent: req.get("user-agent") ?? null, ipAddress: req.ip, expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) },
+      });
+    }
+
+    req.user = { userId: user.id, role: user.role, sessionId };
     next();
   } catch (error) {
     if (error instanceof Error && error.name === "JsonWebTokenError") {
