@@ -2,7 +2,7 @@
 
 import { apiFetch } from "@/lib/api";
 import Image from "next/image";
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Camera, Check, ClipboardList, KeyRound, LoaderCircle, LogOut, MapPin, Plus, Save, ShieldCheck, Trash2, UserRound, Bell, MonitorSmartphone } from "lucide-react";
@@ -30,7 +30,7 @@ export default function AccountPage() {
   const [passwords,setPasswords] = useState({currentPassword:"",newPassword:""});
   const [addressForm,setAddressForm] = useState({fullName:"",phoneNumber:"",district:"",thana:"",streetAddress:"",isDefault:false});
 
-  const load = useCallback(async () => {
+  async function load() {
     try {
       const data = await apiFetch<{user:Profile;addresses:Address[]}>("/api/account/profile");
       setProfile(data.user);
@@ -38,15 +38,33 @@ export default function AccountPage() {
       setError("");
     } catch {
       router.replace("/login?redirect=%2Faccount");
-    } finally {
-      setLoading(false);
     }
-  }, [router]);
+  }
   async function loadSessions() {
     try { const data = await apiFetch<{sessions:Session[];currentSessionId:string}>("/api/account/sessions"); setSessions(data.sessions); setCurrentSession(data.currentSessionId); }
     catch (e) { setError(e instanceof Error ? e.message : "Could not load sessions"); }
   }
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    let active = true;
+
+    apiFetch<{user:Profile;addresses:Address[]}>("/api/account/profile")
+      .then((data) => {
+        if (!active) return;
+        setProfile(data.user);
+        setAddresses(data.addresses);
+        setError("");
+      })
+      .catch(() => {
+        if (active) router.replace("/login?redirect=%2Faccount");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [router]);
 
   function flash(message:string) { setNotice(message); setError(""); window.setTimeout(() => setNotice(""),3500); }
   async function submitProfile(e:FormEvent) {
