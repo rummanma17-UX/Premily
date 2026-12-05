@@ -21,7 +21,7 @@ export async function register(
 ) {
   try {
     const parsed = registerSchema.parse(req.body);
-    const { user, token } = await registerUser(parsed);
+    const { user, token } = await registerUser(parsed, { userAgent: req.get("user-agent"), ipAddress: req.ip });
     res.cookie("token", token, AUTH_COOKIE_OPTIONS);
     res.status(201).json({ user });
   } catch (err) {
@@ -32,7 +32,7 @@ export async function register(
 export async function login(req: Request, res: Response, next: NextFunction) {
   try {
     const parsed = loginSchema.parse(req.body);
-    const { user, token } = await loginUser(parsed);
+    const { user, token } = await loginUser(parsed, { userAgent: req.get("user-agent"), ipAddress: req.ip });
     res.cookie("token", token, AUTH_COOKIE_OPTIONS);
     res.json({ user });
   } catch (err) {
