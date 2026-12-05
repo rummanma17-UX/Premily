@@ -21,7 +21,7 @@ export async function register(
 ) {
   try {
     const parsed = registerSchema.parse(req.body);
-    const { user, token } = await registerUser(parsed, { userAgent: req.get("user-agent"), ipAddress: req.ip });
+    const { user, token } = await registerUser(parsed, { userAgent: req.get("user-agent") ?? "", ipAddress: req.ip ?? "" });
     res.cookie("token", token, AUTH_COOKIE_OPTIONS);
     res.status(201).json({ user });
   } catch (err) {
