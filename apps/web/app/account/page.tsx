@@ -1,7 +1,8 @@
 "use client";
 
 import { apiFetch } from "@/lib/api";
-import { useEffect, useState, type FormEvent } from "react";
+import Image from "next/image";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Camera, Check, ClipboardList, KeyRound, LoaderCircle, LogOut, MapPin, Plus, Save, ShieldCheck, Trash2, UserRound, Bell, MonitorSmartphone } from "lucide-react";
@@ -29,20 +30,23 @@ export default function AccountPage() {
   const [passwords,setPasswords] = useState({currentPassword:"",newPassword:""});
   const [addressForm,setAddressForm] = useState({fullName:"",phoneNumber:"",district:"",thana:"",streetAddress:"",isDefault:false});
 
-  async function load() {
-    setLoading(true); setError("");
+  const load = useCallback(async () => {
     try {
       const data = await apiFetch<{user:Profile;addresses:Address[]}>("/api/account/profile");
-      setProfile(data.user); setAddresses(data.addresses);
+      setProfile(data.user);
+      setAddresses(data.addresses);
+      setError("");
     } catch {
       router.replace("/login?redirect=%2Faccount");
-    } finally { setLoading(false); }
-  }
+    } finally {
+      setLoading(false);
+    }
+  }, [router]);
   async function loadSessions() {
     try { const data = await apiFetch<{sessions:Session[];currentSessionId:string}>("/api/account/sessions"); setSessions(data.sessions); setCurrentSession(data.currentSessionId); }
     catch (e) { setError(e instanceof Error ? e.message : "Could not load sessions"); }
   }
-  useEffect(() => { void load(); }, []);
+  useEffect(() => { void load(); }, [load]);
 
   function flash(message:string) { setNotice(message); setError(""); window.setTimeout(() => setNotice(""),3500); }
   async function submitProfile(e:FormEvent) {
@@ -52,7 +56,7 @@ export default function AccountPage() {
   }
   async function submitPassword(e:FormEvent) {
     e.preventDefault(); setSaving(true);
-    try { const data=await apiFetch<{revokedOtherSessions:number}>("/api/account/password",{method:"PATCH",body:JSON.stringify(passwords)}); setPasswords({currentPassword:"",newPassword:""}); flash("Password changed. Other sessions were signed out."); await loadSessions(); }
+    try { await apiFetch<{revokedOtherSessions:number}>("/api/account/password",{method:"PATCH",body:JSON.stringify(passwords)}); setPasswords({currentPassword:"",newPassword:""}); flash("Password changed. Other sessions were signed out."); await loadSessions(); }
     catch(e){setError(e instanceof Error?e.message:"Unable to change password.");} finally{setSaving(false);}
   }
   async function submitAddress(e:FormEvent) {
@@ -99,7 +103,7 @@ export default function AccountPage() {
         <h1 className="mt-3 font-serif text-3xl font-semibold sm:text-4xl">Account settings</h1>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-cream/65">Manage your personal details, delivery destinations and account security in one place.</p>
         <div className="mt-6 flex items-center gap-3">
-          <div className="grid size-12 place-items-center overflow-hidden rounded-full border border-gold/50 bg-gold/15 text-lg font-bold text-light-gold">{profile.avatarUrl?<img src={profile.avatarUrl} alt="" className="size-full object-cover"/>:profile.name.slice(0,1).toUpperCase()}</div>
+          <div className="grid size-12 place-items-center overflow-hidden rounded-full border border-gold/50 bg-gold/15 text-lg font-bold text-light-gold">{profile.avatarUrl?<Image src={profile.avatarUrl} alt="" width={48} height={48} unoptimized className="size-full object-cover"/>:profile.name.slice(0,1).toUpperCase()}</div>
           <div><p className="font-semibold">{profile.name}</p><p className="text-xs text-cream/55">{profile.email||profile.phone} · {profile.role}</p></div>
         </div>
       </header>
@@ -111,7 +115,7 @@ export default function AccountPage() {
         </aside>
         <section className="min-w-0 rounded-2xl border border-border-gold bg-white p-5 shadow-sm sm:p-7">
           {tab==="profile"&&<><div className="mb-6"><h2 className="font-serif text-xl font-bold text-dark">Personal information</h2><p className="mt-1 text-xs text-muted">Keep your contact details current for order updates.</p></div><form onSubmit={submitProfile} className="space-y-5">
-            <div className="flex items-center gap-4 rounded-2xl bg-cream/65 p-4"><div className="grid size-16 place-items-center overflow-hidden rounded-full border border-gold/50 bg-white text-xl font-bold text-deep">{profile.avatarUrl?<img src={profile.avatarUrl} alt="Profile avatar" className="size-full object-cover"/>:<UserRound/>}</div><div className="min-w-0 flex-1"><label className={labelClass}>Avatar image URL</label><div className="relative"><Camera className="absolute left-3 top-3 size-4 text-muted"/><input className={inputClass+" pl-9"} type="url" placeholder="https://example.com/avatar.jpg" value={profile.avatarUrl||""} onChange={e=>setProfile({...profile,avatarUrl:e.target.value||null})}/></div><p className="mt-1 text-[10px] text-muted">Use a publicly accessible image URL.</p></div></div>
+            <div className="flex items-center gap-4 rounded-2xl bg-cream/65 p-4"><div className="grid size-16 place-items-center overflow-hidden rounded-full border border-gold/50 bg-white text-xl font-bold text-deep">{profile.avatarUrl?<Image src={profile.avatarUrl} alt="Profile avatar" width={64} height={64} unoptimized className="size-full object-cover"/>:<UserRound/>}</div><div className="min-w-0 flex-1"><label className={labelClass}>Avatar image URL</label><div className="relative"><Camera className="absolute left-3 top-3 size-4 text-muted"/><input className={inputClass+" pl-9"} type="url" placeholder="https://example.com/avatar.jpg" value={profile.avatarUrl||""} onChange={e=>setProfile({...profile,avatarUrl:e.target.value||null})}/></div><p className="mt-1 text-[10px] text-muted">Use a publicly accessible image URL.</p></div></div>
             <div className="grid gap-4 sm:grid-cols-2"><div><label className={labelClass}>Full name</label><input required minLength={2} maxLength={100} className={inputClass} value={profile.name} onChange={e=>setProfile({...profile,name:e.target.value})}/></div><div><label className={labelClass}>Mobile number</label><input required pattern="01[3-9][0-9]{8}" className={inputClass} value={profile.phone} onChange={e=>setProfile({...profile,phone:e.target.value})}/></div><div className="sm:col-span-2"><label className={labelClass}>Email address</label><input type="email" className={inputClass} placeholder="you@example.com" value={profile.email||""} onChange={e=>setProfile({...profile,email:e.target.value||null})}/></div></div>
             <div className="flex justify-end"><button disabled={saving} className="gbtn inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-bold disabled:opacity-60"><Save className="size-4"/>{saving?"Saving…":"Save changes"}</button></div>
           </form></>}
