@@ -53,7 +53,7 @@ type AuthUser = {
   phone?: string | null;
   email?: string | null;
   role?: "CUSTOMER" | "SELLER" | "ADMIN";
-  avatar?: string;
+  avatarUrl?: string | null;
 };
 
 export function SiteHeader() {
