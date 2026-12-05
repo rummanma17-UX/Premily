@@ -326,7 +326,7 @@ export function SiteHeader() {
                     {user.avatarUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={user.avatar}
+                        src={user.avatarUrl!}
                         alt={user.name}
                         className="w-full h-full rounded-full object-cover"
                       />
