@@ -140,6 +140,8 @@ export async function updateStoreProfile(
   if (input.tradeLicenseNo !== undefined)
     data.tradeLicenseNo = input.tradeLicenseNo;
   if (input.nidNumber !== undefined) data.nidNumber = input.nidNumber;
+  if (input.verificationStatus !== undefined)
+    data.verificationStatus = input.verificationStatus;
 
   return prisma.store.update({
     where: { id: store.id },
