@@ -44,9 +44,17 @@ export async function login(req: Request, res: Response, next: NextFunction) {
   }
 }
 
-export async function logout(_req: AuthRequest, res: Response) {
-  res.clearCookie("token", { path: "/" });
-  res.status(204).send();
+export async function logout(req: AuthRequest, res: Response, next: NextFunction) {
+  try {
+    await prisma.userSession.updateMany({
+      where: { id: req.user!.sessionId, userId: req.user!.userId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
+    res.clearCookie("token", { path: "/" });
+    res.status(204).send();
+  } catch (error) {
+    next(error);
+  }
 }
 
 export async function me(req: AuthRequest, res: Response, next: NextFunction) {
