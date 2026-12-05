@@ -45,13 +45,13 @@ export function ProductCard({ product }: { product: Product; rail?: boolean }) {
 
       <div className="flex flex-col gap-1.5 p-3">
         <Link href={`/products/${product.slug}`}>
-          <h3 className="line-clamp-1 text-xs font-medium leading-snug text-[#1E1916] sm:text-sm">
+          <h3 className="line-clamp-2 text-sm font-medium leading-snug text-[#1E1916] sm:text-base">
             {product.name}
           </h3>
         </Link>
 
         <div className="flex items-baseline gap-2">
-          <span className="text-sm font-bold text-[#B8924B] sm:text-base">
+          <span className="text-base font-bold text-[#B8924B] sm:text-lg">
             {formatTaka(lowestPrice)}
           </span>
           {compareAt && compareAt > lowestPrice && (

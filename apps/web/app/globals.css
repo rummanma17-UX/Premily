@@ -29,6 +29,26 @@
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-cinzel), Georgia, serif;
 
+  /* Shared type scale: larger, predictable steps across marketplace and dashboards. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.3125rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.15;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.1;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1.05;
+
   /* Custom Animations & Transitions */
   --ease-premily: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -56,7 +76,23 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
   overflow-x: hidden;
+}
+
+/* Legacy 8–11px labels were too small to read comfortably.
+   Keep them compact, but bring them onto a consistent caption scale. */
+[class~="text-[8px]"],
+[class~="text-[9px]"],
+[class~="text-[10px]"] {
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+[class~="text-[11px]"] {
+  font-size: 0.8125rem;
+  line-height: 1.4;
 }
 
 /* ==================== CUSTOM SCROLLBAR ==================== */

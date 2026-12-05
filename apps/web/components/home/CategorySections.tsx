@@ -41,7 +41,7 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
       <div className="grid grid-cols-4 gap-2 sm:gap-3 md:grid-cols-8">
         {categories.map((category) => (
           <Link key={category.id} href={`/products?category=${encodeURIComponent(category.slug)}`}
-            className="premily-card premily-card-hover flex cursor-pointer flex-col items-center gap-1.5 p-2 text-center text-[11px] font-medium sm:p-3 sm:text-xs">
+            className="premily-card premily-card-hover flex cursor-pointer flex-col items-center gap-1.5 p-2 text-center text-xs font-medium sm:p-3 sm:text-sm">
             <span className="grid size-10 place-items-center rounded-full bg-cream sm:size-11">
               <CategoryIcon name={category.icon} className="size-5 text-deep" />
             </span>
