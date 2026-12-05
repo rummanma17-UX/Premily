@@ -86,7 +86,7 @@ export async function listSessions(req: AuthRequest, res: Response, next: NextFu
 export async function revokeSession(req: AuthRequest, res: Response, next: NextFunction) {
   try {
     const sessionId = req.params.sessionId;
-    if (!sessionId) {
+    if (typeof sessionId !== "string" || !sessionId) {
       res.status(400).json({ error: "Session ID is required" });
       return;
     }
@@ -144,7 +144,7 @@ export async function createAddress(req: AuthRequest, res: Response, next: NextF
 export async function updateAddress(req: AuthRequest, res: Response, next: NextFunction) {
   try {
     const addressId = req.params.addressId;
-    if (!addressId) {
+    if (typeof addressId !== "string" || !addressId) {
       res.status(400).json({ error: "Address ID is required" });
       return;
     }
@@ -164,7 +164,7 @@ export async function updateAddress(req: AuthRequest, res: Response, next: NextF
 export async function setDefaultAddress(req: AuthRequest, res: Response, next: NextFunction) {
   try {
     const addressId = req.params.addressId;
-    if (!addressId) {
+    if (typeof addressId !== "string" || !addressId) {
       res.status(400).json({ error: "Address ID is required" });
       return;
     }
@@ -183,7 +183,7 @@ export async function setDefaultAddress(req: AuthRequest, res: Response, next: N
 export async function deleteAddress(req: AuthRequest, res: Response, next: NextFunction) {
   try {
     const addressId = req.params.addressId;
-    if (!addressId) {
+    if (typeof addressId !== "string" || !addressId) {
       res.status(400).json({ error: "Address ID is required" });
       return;
     }
