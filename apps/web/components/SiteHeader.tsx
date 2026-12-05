@@ -15,6 +15,7 @@ import {
   MapPin,
   Search,
   ShoppingBag,
+  Settings,
   ShoppingCart,
   SlidersHorizontal,
   Store,
@@ -393,6 +394,15 @@ export function SiteHeader() {
                           <span>PREMILY Superadmin Panel</span>
                         </Link>
                       )}
+
+                      <Link
+                        href="/account"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center gap-2 px-4 py-2 hover:bg-cream text-dark"
+                      >
+                        <Settings className="w-4 h-4 text-muted" />
+                        <span>Account Settings</span>
+                      </Link>
 
                       <Link
                         href="/account/orders"
