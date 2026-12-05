@@ -306,10 +306,10 @@ export default function AccountPage() {
 
   if (loading) {
     return (
-      <main className="grid min-h-[65vh] place-items-center bg-cream">
-        <div className="flex items-center gap-3 text-sm text-muted">
+      <main className="grid min-h-[70vh] place-items-center bg-cream px-4">
+        <div className="flex items-center gap-3 rounded-2xl border border-border-gold bg-surface px-6 py-5 text-sm text-muted shadow-sm">
           <LoaderCircle className="size-4 animate-spin text-deep" />
-          Loading account
+          Preparing your account
         </div>
       </main>
     );
@@ -327,70 +327,84 @@ export default function AccountPage() {
     .toUpperCase();
 
   return (
-    <main className="min-h-screen bg-cream px-4 py-8 sm:px-6 sm:py-12">
-      <div className="mx-auto max-w-[1120px]">
-        <div className="mb-8 flex items-center justify-between">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-[11px] font-medium tracking-wide text-muted transition hover:text-dark"
-          >
+    <main className="min-h-screen bg-cream px-4 pb-12 pt-5 sm:px-6 sm:pt-8">
+      <div className="mx-auto max-w-[1240px]">
+        <div className="mb-6 flex items-center justify-between">
+          <Link href="/" className="inline-flex items-center gap-2 rounded-full border border-border-gold bg-surface/70 px-3.5 py-2 text-[10px] font-semibold tracking-[0.12em] text-muted transition hover:border-deep/50 hover:text-dark">
             <ArrowLeft className="size-3.5" />
-            BACK TO PREMILY
+            CONTINUE SHOPPING
           </Link>
-          <span className="font-serif text-sm font-semibold tracking-[0.2em] text-dark">
+          <Link href="/" aria-label="Premily home" className="font-serif text-base font-semibold tracking-[0.22em] text-dark sm:text-lg">
             PREMILY<span className="text-deep">.</span>
-          </span>
+          </Link>
+          <Link href="/account/orders" className="inline-flex items-center gap-2 rounded-full px-2 py-2 text-[10px] font-semibold text-muted transition hover:text-deep sm:px-3">
+            <ClipboardList className="size-4" />
+            <span className="hidden sm:inline">MY ORDERS</span>
+          </Link>
         </div>
 
-        <header className="mb-9 border-b border-border-gold pb-7 sm:mb-10 sm:pb-8">
-          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-deep">
-            Your account
-          </p>
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div>
-              <h1 className="font-serif text-[2rem] font-medium leading-tight tracking-[-0.035em] text-dark sm:text-[2.7rem]">
-                Account details
+        <header className="relative mb-7 overflow-hidden rounded-[26px] bg-dark px-6 py-7 text-cream shadow-[0_18px_45px_-28px_rgba(30,25,22,0.65)] sm:px-9 sm:py-9">
+          <div className="pointer-events-none absolute -right-16 -top-28 size-80 rounded-full border border-gold/20" />
+          <div className="pointer-events-none absolute -right-2 -top-16 size-56 rounded-full border border-gold/15" />
+          <div className="pointer-events-none absolute bottom-0 right-[22%] h-px w-52 bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
+          <div className="relative flex flex-col justify-between gap-7 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <div className="mb-4 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.28em] text-light-gold">
+                <span className="size-1.5 rounded-full bg-gold" />
+                Your PREMILY account
+              </div>
+              <h1 className="font-serif text-[2rem] font-medium leading-[1.12] tracking-[-0.035em] text-cream sm:text-[2.8rem]">
+                Your space. <span className="text-light-gold">Your details.</span>
               </h1>
-              <p className="mt-2 max-w-xl text-[13px] leading-6 text-muted">
-                Your personal information, delivery details and account preferences.
+              <p className="mt-3 max-w-lg text-xs leading-6 text-cream/65 sm:text-[13px]">
+                Keep your information, delivery destinations and account settings exactly how you want them.
               </p>
             </div>
-            <div className="flex items-center gap-3 sm:pb-1">
-              <div className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-deep/40 bg-surface-subtle font-serif text-sm text-deep">
+            <div className="flex min-w-0 items-center gap-3 self-start rounded-2xl border border-cream/10 bg-cream/[0.06] p-3 sm:min-w-[245px] sm:self-auto sm:p-4">
+              <div className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full border border-gold/50 bg-gold/15 font-serif text-base text-light-gold">
                 {profile.avatarUrl ? (
-                  <Image src={profile.avatarUrl} alt="" width={44} height={44} unoptimized className="size-full object-cover" />
+                  <Image src={profile.avatarUrl} alt="" width={48} height={48} unoptimized className="size-full object-cover" />
                 ) : (
-                  initials || <UserRound className="size-4" />
+                  initials || <UserRound className="size-5" />
                 )}
               </div>
               <div className="min-w-0">
-                <p className="max-w-[220px] truncate text-sm font-semibold text-dark">{profile.name}</p>
-                <p className="max-w-[220px] truncate text-xs text-muted">{profile.email || profile.phone}</p>
+                <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-light-gold/80">Welcome back</p>
+                <p className="mt-1 truncate text-sm font-semibold text-cream">{profile.name}</p>
+                <p className="mt-0.5 truncate text-[10px] text-cream/55">{profile.email || profile.phone}</p>
               </div>
+            </div>
+          </div>
+          <div className="relative mt-7 grid grid-cols-2 gap-3 border-t border-cream/10 pt-5 sm:flex sm:gap-10">
+            <div>
+              <p className="font-serif text-xl text-light-gold">{addresses.length.toString().padStart(2, "0")}</p>
+              <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-cream/50">Saved addresses</p>
+            </div>
+            <div>
+              <p className="font-serif text-xl text-light-gold">{profile.email ? "Set" : "—"}</p>
+              <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-cream/50">Email contact</p>
+            </div>
+            <div className="col-span-2 hidden sm:block sm:border-l sm:border-cream/10 sm:pl-10">
+              <p className="text-[11px] text-cream/75">A little care goes a long way.</p>
+              <p className="mt-1 text-[10px] text-cream/45">Review your details before your next order.</p>
             </div>
           </div>
         </header>
 
         {(notice || error) && (
-          <div
-            role="status"
-            className={`mb-6 flex items-start gap-2 border-l-2 px-4 py-3 text-xs leading-5 ${
-              notice
-                ? "border-success-border bg-success-bg text-success"
-                : "border-error-border bg-error-bg text-error"
-            }`}
-          >
-            {notice && <Check className="mt-0.5 size-3.5 shrink-0" />}
+          <div role="status" className={"mb-6 flex items-start gap-3 rounded-xl border px-4 py-3 text-xs leading-5 shadow-sm " + (notice ? "border-success-border bg-success-bg text-success" : "border-error-border bg-error-bg text-error")}>
+            {notice ? <Check className="mt-0.5 size-4 shrink-0" /> : <X className="mt-0.5 size-4 shrink-0" />}
             <span>{notice || error}</span>
           </div>
         )}
 
-        <div className="grid gap-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12">
-          <aside className="h-fit">
-            <p className="mb-3 px-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted/70">
-              Account menu
-            </p>
-            <nav className="grid grid-cols-2 gap-1 sm:grid-cols-4 lg:grid-cols-1">
+        <div className="grid items-start gap-5 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-7">
+          <aside className="rounded-2xl border border-border-gold bg-surface p-3 shadow-[0_8px_28px_-24px_rgba(30,25,22,0.35)] lg:sticky lg:top-6">
+            <div className="hidden px-3 pb-3 pt-2 lg:block">
+              <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-deep">Account centre</p>
+              <p className="mt-1 text-[11px] text-muted">Manage your PREMILY experience</p>
+            </div>
+            <nav aria-label="Account sections" className="flex gap-1 overflow-x-auto pb-1 no-scrollbar lg:flex-col lg:overflow-visible lg:pb-0">
               {tabs.map((item) => {
                 const Icon = item.icon;
                 const selected = tab === item.id;
@@ -404,125 +418,100 @@ export default function AccountPage() {
                       if (item.id === "security") void loadSessions();
                     }}
                     aria-current={selected ? "page" : undefined}
-                    className={`group flex min-h-[58px] items-center gap-3 border-b px-3 py-3 text-left transition lg:min-h-[68px] lg:border-b-0 lg:border-l-2 lg:px-4 ${
-                      selected
-                        ? "border-deep bg-surface-subtle text-dark"
-                        : "border-transparent text-muted hover:bg-surface-subtle hover:text-dark"
-                    }`}
+                    className={"group flex min-h-[54px] min-w-[145px] flex-1 items-center gap-2.5 rounded-xl px-3 py-2.5 text-left transition lg:min-w-0 lg:flex-none lg:gap-3 lg:px-3.5 " + (selected ? "bg-cream text-dark shadow-[inset_0_0_0_1px_rgba(184,146,75,0.22)]" : "text-muted hover:bg-surface-subtle hover:text-dark")}
                   >
-                    <Icon className={`size-[17px] shrink-0 ${selected ? "text-deep" : "text-muted/80"}`} />
-                    <span className="min-w-0">
-                      <span className="block text-[11px] font-semibold leading-4">{item.label}</span>
-                      <span className="mt-0.5 hidden text-[10px] leading-4 text-muted/80 lg:block">{item.description}</span>
+                    <span className={"grid size-8 shrink-0 place-items-center rounded-lg transition " + (selected ? "bg-dark text-light-gold" : "bg-surface-subtle text-muted group-hover:text-deep")}>
+                      <Icon className="size-4" />
                     </span>
-                    <ChevronRight className={`ml-auto hidden size-3.5 lg:block ${selected ? "text-deep" : "text-transparent group-hover:text-muted/60"}`} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block whitespace-nowrap text-[10px] font-semibold leading-4 sm:text-[11px]">{item.label}</span>
+                      <span className="mt-0.5 hidden text-[9px] leading-4 text-muted/75 lg:block">{item.description}</span>
+                    </span>
+                    <ChevronRight className={"hidden size-3.5 shrink-0 lg:block " + (selected ? "text-deep" : "text-transparent group-hover:text-muted/60")} />
                   </button>
                 );
               })}
             </nav>
-
-            <div className="mt-5 border-t border-border-gold pt-4">
-              <Link
-                href="/account/orders"
-                className="flex items-center gap-3 px-4 py-3 text-[11px] font-medium text-muted transition hover:text-dark"
-              >
-                <ClipboardList className="size-[17px] text-muted/80" />
+            <div className="mt-3 hidden border-t border-border-gold pt-3 lg:block">
+              <Link href="/account/orders" className="flex items-center gap-3 rounded-xl px-3.5 py-3 text-[11px] font-medium text-muted transition hover:bg-surface-subtle hover:text-dark">
+                <ClipboardList className="size-4" />
                 Order history
-                <ChevronRight className="ml-auto size-3.5 text-muted/60" />
+                <ChevronRight className="ml-auto size-3.5" />
               </Link>
-              <button
-                type="button"
-                onClick={logout}
-                className="flex w-full items-center gap-3 px-4 py-3 text-left text-[11px] font-medium text-error transition hover:bg-error-bg"
-              >
-                <LogOut className="size-[17px]" />
+              <button type="button" onClick={logout} className="flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left text-[11px] font-medium text-error transition hover:bg-error-bg">
+                <LogOut className="size-4" />
                 Sign out
               </button>
             </div>
           </aside>
 
-          <section className="min-w-0 border-t border-border-gold pt-7 lg:border-t-0 lg:pt-0">
-            <div className="mb-7 border-b border-border-gold pb-5">
-              <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-deep">
-                {activeTab.label}
-              </p>
-              <h2 className="font-serif text-[1.55rem] font-medium tracking-[-0.025em] text-dark">
-                {tab === "profile" && "Personal information"}
-                {tab === "addresses" && "Your delivery addresses"}
-                {tab === "security" && "Sign-in and security"}
-                {tab === "preferences" && "Communication preferences"}
-              </h2>
-              <p className="mt-2 text-xs leading-5 text-muted">{activeTab.description}.</p>
+          <section className="min-w-0 rounded-2xl border border-border-gold bg-surface p-5 shadow-[0_12px_35px_-30px_rgba(30,25,22,0.4)] sm:p-7 lg:p-8">
+            <div className="mb-7 flex flex-col justify-between gap-4 border-b border-border-gold pb-6 sm:flex-row sm:items-center">
+              <div>
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="h-px w-5 bg-deep" />
+                  <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-deep">{activeTab.label}</p>
+                </div>
+                <h2 className="font-serif text-[1.55rem] font-medium tracking-[-0.025em] text-dark sm:text-[1.8rem]">
+                  {tab === "profile" && "Personal information"}
+                  {tab === "addresses" && "Delivery addresses"}
+                  {tab === "security" && "Sign-in & security"}
+                  {tab === "preferences" && "Your communication"}
+                </h2>
+                <p className="mt-1.5 text-[11px] leading-5 text-muted">{activeTab.description}.</p>
+              </div>
+              <span className="hidden size-11 shrink-0 place-items-center rounded-xl bg-cream text-deep sm:grid">
+                {tab === "profile" && <UserRound className="size-5" />}
+                {tab === "addresses" && <MapPin className="size-5" />}
+                {tab === "security" && <ShieldCheck className="size-5" />}
+                {tab === "preferences" && <Bell className="size-5" />}
+              </span>
             </div>
 
             {tab === "profile" && (
-              <form onSubmit={submitProfile} className="max-w-2xl">
-                <div className="mb-7 flex items-center gap-4 border-b border-border-gold pb-7">
-                  <div className="grid size-[58px] shrink-0 place-items-center overflow-hidden rounded-full border border-deep/40 bg-surface-subtle font-serif text-lg text-deep">
+              <form onSubmit={submitProfile} className="max-w-3xl">
+                <div className="mb-7 flex flex-col gap-4 rounded-2xl bg-cream p-4 sm:flex-row sm:items-center sm:p-5">
+                  <div className="grid size-[62px] shrink-0 place-items-center overflow-hidden rounded-2xl border border-deep/25 bg-surface font-serif text-xl text-deep shadow-sm">
                     {profile.avatarUrl ? (
-                      <Image src={profile.avatarUrl} alt="" width={58} height={58} unoptimized className="size-full object-cover" />
+                      <Image src={profile.avatarUrl} alt="" width={62} height={62} unoptimized className="size-full object-cover" />
                     ) : (
                       initials || <UserRound className="size-5" />
                     )}
                   </div>
-                  <div>
-                    <p className="text-sm font-semibold text-dark">{profile.name}</p>
-                    <p className="mt-1 text-[11px] text-muted">Your PREMILY account</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-deep">Profile overview</p>
+                    <p className="mt-1 truncate font-serif text-lg text-dark">{profile.name}</p>
+                    <p className="mt-0.5 truncate text-[11px] text-muted">{profile.email || profile.phone}</p>
+                  </div>
+                  <div className="rounded-xl border border-border-gold bg-surface px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.12em] text-muted">
+                    {profile.role === "CUSTOMER" ? "Customer account" : profile.role}
                   </div>
                 </div>
 
-                <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+                <div className="mb-5">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-dark">Contact information</p>
+                  <p className="mt-1 text-[10px] text-muted">Keep these details current so your orders reach you.</p>
+                </div>
+                <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="account-name" className={labelClass}>Full name</label>
-                    <input
-                      id="account-name"
-                      required
-                      minLength={2}
-                      maxLength={100}
-                      autoComplete="name"
-                      className={fieldClass}
-                      placeholder="Full name"
-                      value={profile.name}
-                      onChange={(event) => setProfile({ ...profile, name: event.target.value })}
-                    />
+                    <input id="account-name" required minLength={2} maxLength={100} autoComplete="name" className={fieldClass} placeholder="Full name" value={profile.name} onChange={(event) => setProfile({ ...profile, name: event.target.value })} />
                   </div>
                   <div>
                     <label htmlFor="account-phone" className={labelClass}>Mobile number</label>
-                    <input
-                      id="account-phone"
-                      required
-                      pattern="01[3-9][0-9]{8}"
-                      autoComplete="tel"
-                      inputMode="tel"
-                      className={fieldClass}
-                      placeholder="Mobile number"
-                      value={profile.phone}
-                      onChange={(event) => setProfile({ ...profile, phone: event.target.value })}
-                    />
+                    <input id="account-phone" required pattern="01[3-9][0-9]{8}" autoComplete="tel" inputMode="tel" className={fieldClass} placeholder="Mobile number" value={profile.phone} onChange={(event) => setProfile({ ...profile, phone: event.target.value })} />
+                    <p className="mt-1.5 text-[9px] text-muted/75">Use your 11-digit Bangladesh mobile number.</p>
                   </div>
                   <div className="sm:col-span-2">
-                    <label htmlFor="account-email" className={labelClass}>Email address <span className="font-normal text-muted/70">(optional)</span></label>
-                    <input
-                      id="account-email"
-                      type="email"
-                      autoComplete="email"
-                      className={fieldClass}
-                      placeholder="Email address (optional)"
-                      value={profile.email || ""}
-                      onChange={(event) => setProfile({ ...profile, email: event.target.value || null })}
-                    />
+                    <label htmlFor="account-email" className={labelClass}>Email address</label>
+                    <input id="account-email" type="email" autoComplete="email" className={fieldClass} placeholder="Email address (optional)" value={profile.email || ""} onChange={(event) => setProfile({ ...profile, email: event.target.value || null })} />
                   </div>
                 </div>
-
                 <div className="mt-8 flex flex-col-reverse gap-3 border-t border-border-gold pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-[10px] leading-5 text-muted/80">Your contact details are used for account and order communication.</p>
-                  <button
-                    type="submit"
-                    disabled={saving}
-                    className="inline-flex items-center justify-center gap-2 bg-dark px-5 py-3 text-[11px] font-semibold tracking-wide text-cream transition hover:bg-dark/90 disabled:cursor-not-allowed disabled:opacity-60"
-                  >
+                  <p className="max-w-sm text-[10px] leading-5 text-muted">Your contact details are used for account and order communication.</p>
+                  <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-2 rounded-xl bg-dark px-5 py-3 text-[10px] font-bold uppercase tracking-[0.12em] text-cream shadow-sm transition hover:bg-dark/90 disabled:cursor-not-allowed disabled:opacity-60">
                     {saving ? <LoaderCircle className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
-                    Save details
+                    Save changes
                   </button>
                 </div>
               </form>
@@ -531,65 +520,39 @@ export default function AccountPage() {
             {tab === "addresses" && (
               <div>
                 <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="max-w-md text-xs leading-5 text-muted">
-                    Save delivery destinations to make future orders quicker.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={openNewAddress}
-                    className="inline-flex items-center justify-center gap-2 border border-deep/40 px-4 py-2.5 text-[11px] font-semibold text-dark transition hover:border-deep hover:bg-surface-subtle"
-                  >
+                  <p className="max-w-md text-[11px] leading-5 text-muted">Save the places you love to receive your PREMILY orders. Your default address is selected for quicker checkout.</p>
+                  <button type="button" onClick={openNewAddress} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-dark px-4 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-cream transition hover:bg-dark/90">
                     <Plus className="size-3.5" />
                     Add address
                   </button>
                 </div>
-
                 {addresses.length === 0 ? (
-                  <div className="border-y border-dashed border-border-gold py-12 text-center">
-                    <MapPin className="mx-auto size-5 text-deep" />
-                    <h3 className="mt-4 font-serif text-lg text-dark">No saved addresses</h3>
-                    <p className="mx-auto mt-2 max-w-xs text-xs leading-5 text-muted">
-                      Your saved delivery locations will appear here.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={openNewAddress}
-                      className="mt-5 text-[11px] font-semibold text-deep underline decoration-light-gold underline-offset-4 hover:text-dark"
-                    >
-                      Add your first address
+                  <div className="rounded-2xl border border-dashed border-deep/35 bg-cream/60 px-5 py-12 text-center">
+                    <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-surface text-deep shadow-sm"><MapPin className="size-5" /></span>
+                    <h3 className="mt-4 font-serif text-xl text-dark">A place to call home</h3>
+                    <p className="mx-auto mt-2 max-w-xs text-[11px] leading-5 text-muted">You have not saved a delivery address yet. Add one to make your next checkout easier.</p>
+                    <button type="button" onClick={openNewAddress} className="mt-5 inline-flex items-center gap-2 rounded-full border border-deep/40 bg-surface px-4 py-2.5 text-[10px] font-bold text-deep transition hover:border-deep hover:bg-cream">
+                      <Plus className="size-3.5" /> Add your first address
                     </button>
                   </div>
                 ) : (
-                  <div className="divide-y divide-border-gold">
+                  <div className="grid gap-4 md:grid-cols-2">
                     {addresses.map((address) => (
-                      <article key={address.id} className="py-5 first:pt-1">
-                        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <h3 className="text-sm font-semibold text-dark">{address.fullName}</h3>
-                              {address.isDefault && (
-                                <span className="border border-deep/40 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-deep">
-                                  Default
-                                </span>
-                              )}
-                            </div>
-                            <p className="mt-1.5 text-xs text-muted">{address.phoneNumber}</p>
-                            <p className="mt-3 max-w-lg text-xs leading-5 text-muted">
-                              {address.streetAddress}, {address.thana}, {address.district}
-                            </p>
-                          </div>
-                          <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 text-[10px] font-semibold">
-                            <button type="button" onClick={() => openEditAddress(address)} className="text-deep hover:underline">Edit</button>
-                            {!address.isDefault && (
-                              <button type="button" onClick={() => void makeDefault(address.id)} className="text-muted hover:text-dark hover:underline">
-                                Make default
-                              </button>
-                            )}
-                            <button type="button" onClick={() => void removeAddress(address.id)} className="inline-flex items-center gap-1 text-error hover:underline">
-                              <Trash2 className="size-3" />
-                              Delete
-                            </button>
-                          </div>
+                      <article key={address.id} className="flex min-h-[220px] flex-col rounded-2xl border border-border-gold bg-surface p-5 transition hover:border-deep/45 hover:shadow-[0_12px_30px_-24px_rgba(30,25,22,0.45)]">
+                        <div className="mb-4 flex items-start justify-between gap-3">
+                          <span className="grid size-9 place-items-center rounded-xl bg-cream text-deep"><MapPin className="size-4" /></span>
+                          {address.isDefault ? (
+                            <span className="rounded-full border border-deep/30 bg-cream px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.13em] text-deep">Default address</span>
+                          ) : (
+                            <button type="button" onClick={() => void makeDefault(address.id)} className="text-[9px] font-semibold text-muted underline decoration-border-gold underline-offset-4 transition hover:text-deep">Make default</button>
+                          )}
+                        </div>
+                        <h3 className="text-sm font-bold text-dark">{address.fullName}</h3>
+                        <p className="mt-1 text-[10px] text-muted">{address.phoneNumber}</p>
+                        <p className="mt-3 flex-1 text-[11px] leading-5 text-muted">{address.streetAddress}, {address.thana}, {address.district}</p>
+                        <div className="mt-5 flex items-center gap-4 border-t border-border-gold pt-3 text-[9px] font-bold uppercase tracking-[0.1em]">
+                          <button type="button" onClick={() => openEditAddress(address)} className="text-deep transition hover:text-dark">Edit</button>
+                          <button type="button" onClick={() => void removeAddress(address.id)} className="inline-flex items-center gap-1 text-error transition hover:opacity-75"><Trash2 className="size-3" /> Delete</button>
                         </div>
                       </article>
                     ))}
@@ -599,102 +562,62 @@ export default function AccountPage() {
             )}
 
             {tab === "security" && (
-              <div className="max-w-2xl">
-                <form onSubmit={submitPassword} className="border-b border-border-gold pb-8">
+              <div className="space-y-7">
+                <form onSubmit={submitPassword} className="rounded-2xl border border-border-gold bg-surface p-4 sm:p-5">
                   <div className="mb-5 flex items-start gap-3">
-                    <KeyRound className="mt-0.5 size-4 text-deep" />
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-cream text-deep"><KeyRound className="size-4" /></span>
                     <div>
-                      <h3 className="text-sm font-semibold text-dark">Change password</h3>
-                      <p className="mt-1 text-[11px] leading-5 text-muted">Choose a new password you do not use on other sites.</p>
+                      <h3 className="text-sm font-bold text-dark">Change password</h3>
+                      <p className="mt-1 text-[10px] leading-5 text-muted">Use a strong password that you do not use on other websites.</p>
                     </div>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label htmlFor="current-password" className={labelClass}>Current password</label>
-                      <input
-                        id="current-password"
-                        required
-                        type="password"
-                        autoComplete="current-password"
-                        className={fieldClass}
-                        placeholder="Current password"
-                        value={passwords.currentPassword}
-                        onChange={(event) => setPasswords({ ...passwords, currentPassword: event.target.value })}
-                      />
+                      <input id="current-password" required type="password" autoComplete="current-password" className={fieldClass} placeholder="Current password" value={passwords.currentPassword} onChange={(event) => setPasswords({ ...passwords, currentPassword: event.target.value })} />
                     </div>
                     <div>
                       <label htmlFor="new-password" className={labelClass}>New password</label>
-                      <input
-                        id="new-password"
-                        required
-                        minLength={8}
-                        maxLength={128}
-                        type="password"
-                        autoComplete="new-password"
-                        className={fieldClass}
-                        placeholder="New password"
-                        value={passwords.newPassword}
-                        onChange={(event) => setPasswords({ ...passwords, newPassword: event.target.value })}
-                      />
-                      <p className="mt-1.5 text-[10px] text-muted/80">At least 8 characters.</p>
+                      <input id="new-password" required minLength={8} maxLength={128} type="password" autoComplete="new-password" className={fieldClass} placeholder="New password" value={passwords.newPassword} onChange={(event) => setPasswords({ ...passwords, newPassword: event.target.value })} />
+                      <p className="mt-1.5 text-[9px] text-muted/75">At least 8 characters.</p>
                     </div>
                   </div>
-                  <button
-                    type="submit"
-                    disabled={saving}
-                    className="mt-5 inline-flex items-center gap-2 bg-dark px-4 py-3 text-[11px] font-semibold text-cream transition hover:bg-dark/90 disabled:opacity-60"
-                  >
-                    {saving ? <LoaderCircle className="size-3.5 animate-spin" /> : <KeyRound className="size-3.5" />}
-                    Update password
-                  </button>
+                  <div className="mt-5 flex justify-end border-t border-border-gold pt-4">
+                    <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-dark px-4 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-cream transition hover:bg-dark/90 disabled:opacity-60">
+                      {saving ? <LoaderCircle className="size-3.5 animate-spin" /> : <KeyRound className="size-3.5" />}
+                      Update password
+                    </button>
+                  </div>
                 </form>
 
-                <div className="pt-7">
-                  <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                    <div>
-                      <h3 className="text-sm font-semibold text-dark">Active sessions</h3>
-                      <p className="mt-1 text-[11px] text-muted">Devices currently signed in to your account.</p>
+                <div className="rounded-2xl border border-border-gold bg-cream/55 p-4 sm:p-5">
+                  <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                    <div className="flex items-start gap-3">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border-gold bg-surface text-deep"><MonitorSmartphone className="size-4" /></span>
+                      <div>
+                        <h3 className="text-sm font-bold text-dark">Active devices</h3>
+                        <p className="mt-1 text-[10px] leading-5 text-muted">Review where your account is currently signed in.</p>
+                      </div>
                     </div>
-                    {sessions.length > 1 && (
-                      <button type="button" onClick={() => void revokeOthers()} className="self-start text-[10px] font-semibold text-error hover:underline sm:self-auto">
-                        Sign out other devices
-                      </button>
-                    )}
+                    {sessions.length > 1 && <button type="button" onClick={() => void revokeOthers()} className="self-start text-[9px] font-bold uppercase tracking-[0.1em] text-error hover:underline sm:self-auto">Sign out other devices</button>}
                   </div>
-
                   {sessionsLoading ? (
-                    <div className="flex items-center gap-2 py-6 text-xs text-muted">
-                      <LoaderCircle className="size-3.5 animate-spin" />
-                      Loading active sessions
-                    </div>
+                    <div className="flex items-center gap-2 py-6 text-xs text-muted"><LoaderCircle className="size-3.5 animate-spin" /> Loading active sessions</div>
                   ) : sessions.length === 0 ? (
-                    <p className="border-y border-dashed border-border-gold py-7 text-xs text-muted">
-                      No active session details are available.
-                    </p>
+                    <p className="rounded-xl border border-dashed border-border-gold bg-surface/70 px-4 py-6 text-[10px] text-muted">No active session details are available.</p>
                   ) : (
-                    <div className="divide-y divide-border-gold">
+                    <div className="space-y-2">
                       {sessions.map((session) => (
-                        <div key={session.id} className="flex items-start gap-3 py-4 first:pt-1">
-                          <MonitorSmartphone className="mt-0.5 size-4 shrink-0 text-deep" />
+                        <div key={session.id} className="flex items-start gap-3 rounded-xl border border-border-gold bg-surface p-3.5">
+                          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-cream text-deep"><MonitorSmartphone className="size-4" /></span>
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="break-words text-xs font-semibold text-dark">
-                                {session.userAgent || "Device information unavailable"}
-                              </p>
-                              {session.id === currentSession && (
-                                <span className="border border-deep/40 px-1.5 py-0.5 text-[9px] font-semibold text-deep">This device</span>
-                              )}
+                              <p className="break-words text-[10px] font-bold text-dark">{session.userAgent || "Device information unavailable"}</p>
+                              {session.id === currentSession && <span className="rounded-full bg-success-bg px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-success">This device</span>}
                             </div>
-                            <p className="mt-1 text-[10px] leading-5 text-muted/80">
-                              {session.ipAddress ? `IP: ${session.ipAddress} · ` : ""}
-                              Last active {new Date(session.lastActiveAt).toLocaleString()}
-                            </p>
+                            <p className="mt-1 text-[9px] leading-5 text-muted/80">{session.ipAddress ? "IP: " + session.ipAddress + " · " : ""}Last active {new Date(session.lastActiveAt).toLocaleString()}</p>
                           </div>
-                          {session.id !== currentSession && (
-                            <button type="button" onClick={() => void revokeSession(session.id)} className="shrink-0 text-[10px] font-semibold text-error hover:underline">
-                              Sign out
-                            </button>
-                          )}
+                          {session.id !== currentSession && <button type="button" onClick={() => void revokeSession(session.id)} className="shrink-0 text-[9px] font-bold text-error hover:underline">Sign out</button>}
                         </div>
                       ))}
                     </div>
@@ -704,80 +627,66 @@ export default function AccountPage() {
             )}
 
             {tab === "preferences" && (
-              <div className="max-w-2xl">
-                <p className="mb-4 text-xs leading-5 text-muted">
-                  Control which updates you receive from PREMILY.
-                </p>
-                <div className="divide-y divide-border-gold">
+              <div>
+                <div className="mb-5 rounded-xl bg-cream px-4 py-3 text-[10px] leading-5 text-muted">
+                  Choose the messages you would like to receive. You can update these settings whenever you like.
+                </div>
+                <div className="space-y-3">
                   {[
-                    {
-                      key: "emailOrderUpdates",
-                      title: "Order updates by email",
-                      description: "Confirmation and delivery updates sent to your email address.",
-                    },
-                    {
-                      key: "smsOrderUpdates",
-                      title: "Order updates by SMS",
-                      description: "Important order and delivery messages sent to your mobile.",
-                    },
-                    {
-                      key: "marketingEmails",
-                      title: "Offers and announcements",
-                      description: "Occasional news about launches, collections and offers.",
-                    },
+                    { key: "emailOrderUpdates", title: "Order updates by email", description: "Confirmation and delivery updates sent to your email address.", icon: Bell },
+                    { key: "smsOrderUpdates", title: "Order updates by SMS", description: "Important order and delivery messages sent to your mobile.", icon: MonitorSmartphone },
+                    { key: "marketingEmails", title: "Offers and announcements", description: "Occasional news about launches, collections and offers.", icon: ClipboardList },
                   ].map((item) => {
                     const checked = Boolean(profile[item.key as keyof Profile]);
+                    const Icon = item.icon;
                     return (
-                      <label key={item.key} className="flex cursor-pointer items-center justify-between gap-5 py-5 first:pt-3">
-                        <span className="min-w-0">
-                          <span className="block text-xs font-semibold text-dark">{item.title}</span>
-                          <span className="mt-1.5 block max-w-md text-[11px] leading-5 text-muted">{item.description}</span>
+                      <label key={item.key} className="flex cursor-pointer items-center gap-4 rounded-2xl border border-border-gold bg-surface p-4 transition hover:border-deep/40 sm:p-5">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-cream text-deep"><Icon className="size-4" /></span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[11px] font-bold text-dark">{item.title}</span>
+                          <span className="mt-1 block max-w-md text-[10px] leading-5 text-muted">{item.description}</span>
                         </span>
-                        <input
-                          type="checkbox"
-                          className="size-4 shrink-0 accent-deep"
-                          checked={checked}
-                          onChange={(event) => void savePreferences({ [item.key]: event.target.checked })}
-                        />
+                        <span className={"relative h-6 w-11 shrink-0 rounded-full p-1 transition " + (checked ? "bg-deep" : "bg-border-gold")}>
+                          <input type="checkbox" className="peer sr-only" checked={checked} onChange={(event) => void savePreferences({ [item.key]: event.target.checked })} />
+                          <span className={"block size-4 rounded-full bg-white shadow-sm transition-transform " + (checked ? "translate-x-5" : "translate-x-0")} />
+                        </span>
                       </label>
                     );
                   })}
                 </div>
-                <p className="mt-5 border-t border-border-gold pt-4 text-[10px] leading-5 text-muted/80">
-                  You can change these choices at any time.
-                </p>
+                <p className="mt-5 border-t border-border-gold pt-4 text-[9px] leading-5 text-muted/75">Your choices are saved automatically when you switch a setting.</p>
               </div>
             )}
           </section>
         </div>
 
-        <footer className="mt-12 border-t border-border-gold pt-5 text-center">
-          <p className="font-serif text-[10px] tracking-[0.22em] text-deep/70">PREMILY</p>
-        </footer>
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-2xl border border-border-gold/80 bg-surface/55 px-5 py-4 sm:flex-row">
+          <p className="font-serif text-[10px] tracking-[0.2em] text-deep">PREMILY<span className="text-dark">.</span></p>
+          <div className="flex items-center gap-5 text-[9px] font-semibold text-muted">
+            <Link href="/account/orders" className="transition hover:text-deep">ORDER HISTORY</Link>
+            <button type="button" onClick={logout} className="inline-flex items-center gap-1.5 text-error transition hover:opacity-75"><LogOut className="size-3" /> SIGN OUT</button>
+          </div>
+        </div>
       </div>
 
       {addressOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-dark/55 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-dark/60 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setAddressOpen(false);
           }}
         >
-          <form
-            onSubmit={submitAddress}
-            className="max-h-[92vh] w-full max-w-[540px] overflow-y-auto border border-border-gold bg-cream p-5 shadow-2xl sm:p-8"
-          >
+          <form onSubmit={submitAddress} className="max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-[24px] border border-border-gold bg-surface p-5 shadow-2xl sm:p-7">
             <div className="mb-6 flex items-start justify-between border-b border-border-gold pb-5">
               <div>
-                <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-deep">Delivery details</p>
-                <h3 className="font-serif text-xl text-dark">{addressEdit ? "Edit address" : "Add an address"}</h3>
-                <p className="mt-1 text-[11px] text-muted">Enter the destination for your delivery.</p>
+                <p className="mb-2 text-[9px] font-bold uppercase tracking-[0.2em] text-deep">Delivery details</p>
+                <h3 className="font-serif text-2xl text-dark">{addressEdit ? "Edit address" : "Add a new address"}</h3>
+                <p className="mt-1 text-[10px] text-muted">Where should we send your next order?</p>
               </div>
-              <button type="button" onClick={() => setAddressOpen(false)} aria-label="Close address form" className="grid size-8 place-items-center text-muted transition hover:bg-surface-subtle hover:text-dark">
+              <button type="button" onClick={() => setAddressOpen(false)} aria-label="Close address form" className="grid size-9 place-items-center rounded-full bg-cream text-muted transition hover:bg-surface-subtle hover:text-dark">
                 <X className="size-4" />
               </button>
             </div>
-
             <div className="grid gap-4 sm:grid-cols-2">
               {([
                 ["fullName", "Recipient name"],
@@ -786,48 +695,22 @@ export default function AccountPage() {
                 ["thana", "Thana / Upazila"],
               ] as const).map(([key, title]) => (
                 <div key={key}>
-                  <label htmlFor={`address-${key}`} className={labelClass}>{title}</label>
-                  <input
-                    id={`address-${key}`}
-                    required
-                    className={fieldClass}
-                    placeholder={title}
-                    value={addressForm[key]}
-                    onChange={(event) => setAddressForm({ ...addressForm, [key]: event.target.value })}
-                  />
+                  <label htmlFor={"address-" + key} className={labelClass}>{title}</label>
+                  <input id={"address-" + key} required className={fieldClass} placeholder={title} value={addressForm[key]} onChange={(event) => setAddressForm({ ...addressForm, [key]: event.target.value })} />
                 </div>
               ))}
             </div>
-
             <div className="mt-4">
               <label htmlFor="address-street" className={labelClass}>Street address</label>
-              <textarea
-                id="address-street"
-                required
-                minLength={5}
-                rows={3}
-                className={fieldClass}
-                placeholder="House, road, area and delivery instructions"
-                value={addressForm.streetAddress}
-                onChange={(event) => setAddressForm({ ...addressForm, streetAddress: event.target.value })}
-              />
+              <textarea id="address-street" required minLength={5} rows={3} className={fieldClass} placeholder="House, road, area and delivery instructions" value={addressForm.streetAddress} onChange={(event) => setAddressForm({ ...addressForm, streetAddress: event.target.value })} />
             </div>
-
-            <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-[11px] text-dark">
-              <input
-                type="checkbox"
-                className="size-4 accent-deep"
-                checked={addressForm.isDefault}
-                onChange={(event) => setAddressForm({ ...addressForm, isDefault: event.target.checked })}
-              />
+            <label className="mt-4 flex cursor-pointer items-center gap-3 rounded-xl bg-cream px-4 py-3 text-[10px] font-medium text-dark">
+              <input type="checkbox" className="size-4 accent-deep" checked={addressForm.isDefault} onChange={(event) => setAddressForm({ ...addressForm, isDefault: event.target.checked })} />
               Set as my default delivery address
             </label>
-
             <div className="mt-7 flex flex-col-reverse gap-2 border-t border-border-gold pt-5 sm:flex-row sm:justify-end">
-              <button type="button" onClick={() => setAddressOpen(false)} className="border border-border-gold px-5 py-3 text-[11px] font-semibold text-muted transition hover:bg-surface-subtle">
-                Cancel
-              </button>
-              <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-2 bg-dark px-5 py-3 text-[11px] font-semibold text-cream transition hover:bg-dark/90 disabled:opacity-60">
+              <button type="button" onClick={() => setAddressOpen(false)} className="rounded-xl border border-border-gold px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-muted transition hover:bg-cream">Cancel</button>
+              <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-2 rounded-xl bg-dark px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-cream transition hover:bg-dark/90 disabled:opacity-60">
                 {saving && <LoaderCircle className="size-3.5 animate-spin" />}
                 {addressEdit ? "Save address" : "Add address"}
               </button>
