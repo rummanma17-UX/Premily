@@ -65,8 +65,8 @@ const tabs: { id: TabId; label: string; description: string; icon: typeof UserRo
 ];
 
 const fieldClass =
-  "w-full rounded-lg border border-[#ded6c9] bg-white px-3.5 py-3 text-sm text-dark outline-none transition placeholder:text-[#aaa197] hover:border-[#c7b99f] focus:border-[#9c783e] focus:ring-2 focus:ring-[#b8924b]/10";
-const labelClass = "mb-2 block text-[11px] font-semibold tracking-[0.04em] text-[#62594f]";
+  "w-full rounded-xl border border-border-gold bg-surface px-4 py-3.5 text-sm text-dark outline-none transition placeholder:text-muted/70 hover:border-deep/60 focus:border-deep focus:ring-2 focus:ring-deep/15";
+const labelClass = "sr-only";
 
 const emptyAddress = {
   fullName: "",
@@ -286,8 +286,6 @@ export default function AccountPage() {
     setAddressEdit(null);
     setAddressForm({
       ...emptyAddress,
-      fullName: profile?.name ?? "",
-      phoneNumber: profile?.phone ?? "",
       isDefault: addresses.length === 0,
     });
     setAddressOpen(true);
@@ -308,8 +306,8 @@ export default function AccountPage() {
 
   if (loading) {
     return (
-      <main className="grid min-h-[65vh] place-items-center bg-[#f8f6f1]">
-        <div className="flex items-center gap-3 text-sm text-[#756d63]">
+      <main className="grid min-h-[65vh] place-items-center bg-cream">
+        <div className="flex items-center gap-3 text-sm text-muted">
           <LoaderCircle className="size-4 animate-spin text-[#9c783e]" />
           Loading account
         </div>
@@ -329,12 +327,12 @@ export default function AccountPage() {
     .toUpperCase();
 
   return (
-    <main className="min-h-screen bg-[#f8f6f1] px-4 py-8 sm:px-6 sm:py-12">
+    <main className="min-h-screen bg-cream px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-[1120px]">
         <div className="mb-8 flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[11px] font-medium tracking-wide text-[#746b60] transition hover:text-[#241e19]"
+            className="inline-flex items-center gap-2 text-[11px] font-medium tracking-wide text-[#746b60] transition hover:text-dark"
           >
             <ArrowLeft className="size-3.5" />
             BACK TO PREMILY
@@ -344,21 +342,21 @@ export default function AccountPage() {
           </span>
         </div>
 
-        <header className="mb-9 border-b border-[#e5ded2] pb-7 sm:mb-10 sm:pb-8">
-          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9b7a48]">
+        <header className="mb-9 border-b border-border-gold pb-7 sm:mb-10 sm:pb-8">
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-deep">
             Your account
           </p>
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
-              <h1 className="font-serif text-[2rem] font-medium leading-tight tracking-[-0.035em] text-[#211b17] sm:text-[2.7rem]">
+              <h1 className="font-serif text-[2rem] font-medium leading-tight tracking-[-0.035em] text-dark sm:text-[2.7rem]">
                 Account details
               </h1>
-              <p className="mt-2 max-w-xl text-[13px] leading-6 text-[#756d63]">
+              <p className="mt-2 max-w-xl text-[13px] leading-6 text-muted">
                 Your personal information, delivery details and account preferences.
               </p>
             </div>
             <div className="flex items-center gap-3 sm:pb-1">
-              <div className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-[#d8c7a9] bg-[#eee7da] font-serif text-sm text-[#705832]">
+              <div className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-deep/40 bg-surface-subtle font-serif text-sm text-[#705832]">
                 {profile.avatarUrl ? (
                   <Image src={profile.avatarUrl} alt="" width={44} height={44} unoptimized className="size-full object-cover" />
                 ) : (
@@ -366,8 +364,8 @@ export default function AccountPage() {
                 )}
               </div>
               <div className="min-w-0">
-                <p className="max-w-[220px] truncate text-sm font-semibold text-[#28211b]">{profile.name}</p>
-                <p className="max-w-[220px] truncate text-xs text-[#82796e]">{profile.email || profile.phone}</p>
+                <p className="max-w-[220px] truncate text-sm font-semibold text-dark">{profile.name}</p>
+                <p className="max-w-[220px] truncate text-xs text-muted">{profile.email || profile.phone}</p>
               </div>
             </div>
           </div>
@@ -408,11 +406,11 @@ export default function AccountPage() {
                     aria-current={selected ? "page" : undefined}
                     className={`group flex min-h-[58px] items-center gap-3 border-b px-3 py-3 text-left transition lg:min-h-[68px] lg:border-b-0 lg:border-l-2 lg:px-4 ${
                       selected
-                        ? "border-[#9b7843] bg-[#f0ebe2] text-[#2a2119]"
-                        : "border-transparent text-[#776f65] hover:bg-[#f1eee8] hover:text-[#2a2119]"
+                        ? "border-[#9b7843] bg-surface-subtle text-dark"
+                        : "border-transparent text-[#776f65] hover:bg-surface-subtle hover:text-dark"
                     }`}
                   >
-                    <Icon className={`size-[17px] shrink-0 ${selected ? "text-[#8d6b39]" : "text-[#948a7d]"}`} />
+                    <Icon className={`size-[17px] shrink-0 ${selected ? "text-deep" : "text-[#948a7d]"}`} />
                     <span className="min-w-0">
                       <span className="block text-[11px] font-semibold leading-4">{item.label}</span>
                       <span className="mt-0.5 hidden text-[10px] leading-4 text-[#948a7d] lg:block">{item.description}</span>
@@ -423,10 +421,10 @@ export default function AccountPage() {
               })}
             </nav>
 
-            <div className="mt-5 border-t border-[#e5ded2] pt-4">
+            <div className="mt-5 border-t border-border-gold pt-4">
               <Link
                 href="/account/orders"
-                className="flex items-center gap-3 px-4 py-3 text-[11px] font-medium text-[#71685d] transition hover:text-[#2a2119]"
+                className="flex items-center gap-3 px-4 py-3 text-[11px] font-medium text-[#71685d] transition hover:text-dark"
               >
                 <ClipboardList className="size-[17px] text-[#948a7d]" />
                 Order history
@@ -443,24 +441,24 @@ export default function AccountPage() {
             </div>
           </aside>
 
-          <section className="min-w-0 border-t border-[#e5ded2] pt-7 lg:border-t-0 lg:pt-0">
-            <div className="mb-7 border-b border-[#e5ded2] pb-5">
-              <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9b7a48]">
+          <section className="min-w-0 border-t border-border-gold pt-7 lg:border-t-0 lg:pt-0">
+            <div className="mb-7 border-b border-border-gold pb-5">
+              <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-deep">
                 {activeTab.label}
               </p>
-              <h2 className="font-serif text-[1.55rem] font-medium tracking-[-0.025em] text-[#241e19]">
+              <h2 className="font-serif text-[1.55rem] font-medium tracking-[-0.025em] text-dark">
                 {tab === "profile" && "Personal information"}
                 {tab === "addresses" && "Your delivery addresses"}
                 {tab === "security" && "Sign-in and security"}
                 {tab === "preferences" && "Communication preferences"}
               </h2>
-              <p className="mt-2 text-xs leading-5 text-[#82796e]">{activeTab.description}.</p>
+              <p className="mt-2 text-xs leading-5 text-muted">{activeTab.description}.</p>
             </div>
 
             {tab === "profile" && (
               <form onSubmit={submitProfile} className="max-w-2xl">
-                <div className="mb-7 flex items-center gap-4 border-b border-[#eee8df] pb-7">
-                  <div className="grid size-[58px] shrink-0 place-items-center overflow-hidden rounded-full border border-[#d8c7a9] bg-[#f0ebe2] font-serif text-lg text-[#705832]">
+                <div className="mb-7 flex items-center gap-4 border-b border-border-gold pb-7">
+                  <div className="grid size-[58px] shrink-0 place-items-center overflow-hidden rounded-full border border-deep/40 bg-surface-subtle font-serif text-lg text-[#705832]">
                     {profile.avatarUrl ? (
                       <Image src={profile.avatarUrl} alt="" width={58} height={58} unoptimized className="size-full object-cover" />
                     ) : (
@@ -468,8 +466,8 @@ export default function AccountPage() {
                     )}
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-[#2a2119]">{profile.name}</p>
-                    <p className="mt-1 text-[11px] text-[#82796e]">Your PREMILY account</p>
+                    <p className="text-sm font-semibold text-dark">{profile.name}</p>
+                    <p className="mt-1 text-[11px] text-muted">Your PREMILY account</p>
                   </div>
                 </div>
 
@@ -483,6 +481,7 @@ export default function AccountPage() {
                       maxLength={100}
                       autoComplete="name"
                       className={fieldClass}
+                      placeholder="Full name"
                       value={profile.name}
                       onChange={(event) => setProfile({ ...profile, name: event.target.value })}
                     />
@@ -496,6 +495,7 @@ export default function AccountPage() {
                       autoComplete="tel"
                       inputMode="tel"
                       className={fieldClass}
+                      placeholder="Mobile number"
                       value={profile.phone}
                       onChange={(event) => setProfile({ ...profile, phone: event.target.value })}
                     />
@@ -507,19 +507,19 @@ export default function AccountPage() {
                       type="email"
                       autoComplete="email"
                       className={fieldClass}
-                      placeholder="Add an email address"
+                      placeholder="Email address (optional)"
                       value={profile.email || ""}
                       onChange={(event) => setProfile({ ...profile, email: event.target.value || null })}
                     />
                   </div>
                 </div>
 
-                <div className="mt-8 flex flex-col-reverse gap-3 border-t border-[#eee8df] pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-[10px] leading-5 text-[#938a7f]">Your contact details are used for account and order communication.</p>
+                <div className="mt-8 flex flex-col-reverse gap-3 border-t border-border-gold pt-5 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-[10px] leading-5 text-muted/80">Your contact details are used for account and order communication.</p>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center justify-center gap-2 bg-[#29221b] px-5 py-3 text-[11px] font-semibold tracking-wide text-[#f5eee2] transition hover:bg-[#493a29] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-2 bg-dark px-5 py-3 text-[11px] font-semibold tracking-wide text-cream transition hover:bg-dark/90 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {saving ? <LoaderCircle className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
                     Save details
@@ -531,13 +531,13 @@ export default function AccountPage() {
             {tab === "addresses" && (
               <div>
                 <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="max-w-md text-xs leading-5 text-[#82796e]">
+                  <p className="max-w-md text-xs leading-5 text-muted">
                     Save delivery destinations to make future orders quicker.
                   </p>
                   <button
                     type="button"
                     onClick={openNewAddress}
-                    className="inline-flex items-center justify-center gap-2 border border-[#cfc3b0] px-4 py-2.5 text-[11px] font-semibold text-[#44382a] transition hover:border-[#9b7843] hover:bg-[#f3eee5]"
+                    className="inline-flex items-center justify-center gap-2 border border-deep/40 px-4 py-2.5 text-[11px] font-semibold text-[#44382a] transition hover:border-[#9b7843] hover:bg-surface-subtle"
                   >
                     <Plus className="size-3.5" />
                     Add address
@@ -545,10 +545,10 @@ export default function AccountPage() {
                 </div>
 
                 {addresses.length === 0 ? (
-                  <div className="border-y border-dashed border-[#d9d0c3] py-12 text-center">
+                  <div className="border-y border-dashed border-border-gold py-12 text-center">
                     <MapPin className="mx-auto size-5 text-[#a58b62]" />
-                    <h3 className="mt-4 font-serif text-lg text-[#30271f]">No saved addresses</h3>
-                    <p className="mx-auto mt-2 max-w-xs text-xs leading-5 text-[#82796e]">
+                    <h3 className="mt-4 font-serif text-lg text-dark">No saved addresses</h3>
+                    <p className="mx-auto mt-2 max-w-xs text-xs leading-5 text-muted">
                       Your saved delivery locations will appear here.
                     </p>
                     <button
@@ -566,22 +566,22 @@ export default function AccountPage() {
                         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h3 className="text-sm font-semibold text-[#2a2119]">{address.fullName}</h3>
+                              <h3 className="text-sm font-semibold text-dark">{address.fullName}</h3>
                               {address.isDefault && (
-                                <span className="border border-[#d8c7a9] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#85683e]">
+                                <span className="border border-deep/40 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#85683e]">
                                   Default
                                 </span>
                               )}
                             </div>
-                            <p className="mt-1.5 text-xs text-[#82796e]">{address.phoneNumber}</p>
-                            <p className="mt-3 max-w-lg text-xs leading-5 text-[#4f473e]">
+                            <p className="mt-1.5 text-xs text-muted">{address.phoneNumber}</p>
+                            <p className="mt-3 max-w-lg text-xs leading-5 text-muted">
                               {address.streetAddress}, {address.thana}, {address.district}
                             </p>
                           </div>
                           <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 text-[10px] font-semibold">
                             <button type="button" onClick={() => openEditAddress(address)} className="text-[#81633a] hover:underline">Edit</button>
                             {!address.isDefault && (
-                              <button type="button" onClick={() => void makeDefault(address.id)} className="text-[#756d63] hover:text-[#2a2119] hover:underline">
+                              <button type="button" onClick={() => void makeDefault(address.id)} className="text-muted hover:text-dark hover:underline">
                                 Make default
                               </button>
                             )}
@@ -602,10 +602,10 @@ export default function AccountPage() {
               <div className="max-w-2xl">
                 <form onSubmit={submitPassword} className="border-b border-[#e9e2d8] pb-8">
                   <div className="mb-5 flex items-start gap-3">
-                    <KeyRound className="mt-0.5 size-4 text-[#9b7a48]" />
+                    <KeyRound className="mt-0.5 size-4 text-deep" />
                     <div>
-                      <h3 className="text-sm font-semibold text-[#2a2119]">Change password</h3>
-                      <p className="mt-1 text-[11px] leading-5 text-[#82796e]">Choose a new password you do not use on other sites.</p>
+                      <h3 className="text-sm font-semibold text-dark">Change password</h3>
+                      <p className="mt-1 text-[11px] leading-5 text-muted">Choose a new password you do not use on other sites.</p>
                     </div>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -617,6 +617,7 @@ export default function AccountPage() {
                         type="password"
                         autoComplete="current-password"
                         className={fieldClass}
+                        placeholder="Current password"
                         value={passwords.currentPassword}
                         onChange={(event) => setPasswords({ ...passwords, currentPassword: event.target.value })}
                       />
@@ -631,16 +632,17 @@ export default function AccountPage() {
                         type="password"
                         autoComplete="new-password"
                         className={fieldClass}
+                        placeholder="New password"
                         value={passwords.newPassword}
                         onChange={(event) => setPasswords({ ...passwords, newPassword: event.target.value })}
                       />
-                      <p className="mt-1.5 text-[10px] text-[#938a7f]">At least 8 characters.</p>
+                      <p className="mt-1.5 text-[10px] text-muted/80">At least 8 characters.</p>
                     </div>
                   </div>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="mt-5 inline-flex items-center gap-2 bg-[#29221b] px-4 py-3 text-[11px] font-semibold text-[#f5eee2] transition hover:bg-[#493a29] disabled:opacity-60"
+                    className="mt-5 inline-flex items-center gap-2 bg-dark px-4 py-3 text-[11px] font-semibold text-cream transition hover:bg-dark/90 disabled:opacity-60"
                   >
                     {saving ? <LoaderCircle className="size-3.5 animate-spin" /> : <KeyRound className="size-3.5" />}
                     Update password
@@ -650,8 +652,8 @@ export default function AccountPage() {
                 <div className="pt-7">
                   <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
                     <div>
-                      <h3 className="text-sm font-semibold text-[#2a2119]">Active sessions</h3>
-                      <p className="mt-1 text-[11px] text-[#82796e]">Devices currently signed in to your account.</p>
+                      <h3 className="text-sm font-semibold text-dark">Active sessions</h3>
+                      <p className="mt-1 text-[11px] text-muted">Devices currently signed in to your account.</p>
                     </div>
                     {sessions.length > 1 && (
                       <button type="button" onClick={() => void revokeOthers()} className="self-start text-[10px] font-semibold text-[#9a5148] hover:underline sm:self-auto">
@@ -661,29 +663,29 @@ export default function AccountPage() {
                   </div>
 
                   {sessionsLoading ? (
-                    <div className="flex items-center gap-2 py-6 text-xs text-[#82796e]">
+                    <div className="flex items-center gap-2 py-6 text-xs text-muted">
                       <LoaderCircle className="size-3.5 animate-spin" />
                       Loading active sessions
                     </div>
                   ) : sessions.length === 0 ? (
-                    <p className="border-y border-dashed border-[#d9d0c3] py-7 text-xs text-[#82796e]">
+                    <p className="border-y border-dashed border-border-gold py-7 text-xs text-muted">
                       No active session details are available.
                     </p>
                   ) : (
                     <div className="divide-y divide-[#e9e2d8]">
                       {sessions.map((session) => (
                         <div key={session.id} className="flex items-start gap-3 py-4 first:pt-1">
-                          <MonitorSmartphone className="mt-0.5 size-4 shrink-0 text-[#9b7a48]" />
+                          <MonitorSmartphone className="mt-0.5 size-4 shrink-0 text-deep" />
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="break-words text-xs font-semibold text-[#342b23]">
+                              <p className="break-words text-xs font-semibold text-dark">
                                 {session.userAgent || "Device information unavailable"}
                               </p>
                               {session.id === currentSession && (
-                                <span className="border border-[#d8c7a9] px-1.5 py-0.5 text-[9px] font-semibold text-[#85683e]">This device</span>
+                                <span className="border border-deep/40 px-1.5 py-0.5 text-[9px] font-semibold text-[#85683e]">This device</span>
                               )}
                             </div>
-                            <p className="mt-1 text-[10px] leading-5 text-[#938a7f]">
+                            <p className="mt-1 text-[10px] leading-5 text-muted/80">
                               {session.ipAddress ? `IP: ${session.ipAddress} · ` : ""}
                               Last active {new Date(session.lastActiveAt).toLocaleString()}
                             </p>
@@ -703,7 +705,7 @@ export default function AccountPage() {
 
             {tab === "preferences" && (
               <div className="max-w-2xl">
-                <p className="mb-4 text-xs leading-5 text-[#82796e]">
+                <p className="mb-4 text-xs leading-5 text-muted">
                   Control which updates you receive from PREMILY.
                 </p>
                 <div className="divide-y divide-[#e9e2d8]">
@@ -728,8 +730,8 @@ export default function AccountPage() {
                     return (
                       <label key={item.key} className="flex cursor-pointer items-center justify-between gap-5 py-5 first:pt-3">
                         <span className="min-w-0">
-                          <span className="block text-xs font-semibold text-[#30271f]">{item.title}</span>
-                          <span className="mt-1.5 block max-w-md text-[11px] leading-5 text-[#82796e]">{item.description}</span>
+                          <span className="block text-xs font-semibold text-dark">{item.title}</span>
+                          <span className="mt-1.5 block max-w-md text-[11px] leading-5 text-muted">{item.description}</span>
                         </span>
                         <input
                           type="checkbox"
@@ -741,7 +743,7 @@ export default function AccountPage() {
                     );
                   })}
                 </div>
-                <p className="mt-5 border-t border-[#e9e2d8] pt-4 text-[10px] leading-5 text-[#938a7f]">
+                <p className="mt-5 border-t border-[#e9e2d8] pt-4 text-[10px] leading-5 text-muted/80">
                   You can change these choices at any time.
                 </p>
               </div>
@@ -749,29 +751,29 @@ export default function AccountPage() {
           </section>
         </div>
 
-        <footer className="mt-12 border-t border-[#e5ded2] pt-5 text-center">
-          <p className="font-serif text-[10px] tracking-[0.22em] text-[#a08c6d]">PREMILY</p>
+        <footer className="mt-12 border-t border-border-gold pt-5 text-center">
+          <p className="font-serif text-[10px] tracking-[0.22em] text-deep/70">PREMILY</p>
         </footer>
       </div>
 
       {addressOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#211b17]/55 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-dark/55 p-4 backdrop-blur-[2px]"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setAddressOpen(false);
           }}
         >
           <form
             onSubmit={submitAddress}
-            className="max-h-[92vh] w-full max-w-[540px] overflow-y-auto border border-[#ded6c9] bg-[#fbfaf7] p-5 shadow-2xl sm:p-8"
+            className="max-h-[92vh] w-full max-w-[540px] overflow-y-auto border border-border-gold bg-cream p-5 shadow-2xl sm:p-8"
           >
-            <div className="mb-6 flex items-start justify-between border-b border-[#e5ded2] pb-5">
+            <div className="mb-6 flex items-start justify-between border-b border-border-gold pb-5">
               <div>
-                <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9b7a48]">Delivery details</p>
-                <h3 className="font-serif text-xl text-[#241e19]">{addressEdit ? "Edit address" : "Add an address"}</h3>
-                <p className="mt-1 text-[11px] text-[#82796e]">Enter the destination for your delivery.</p>
+                <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-deep">Delivery details</p>
+                <h3 className="font-serif text-xl text-dark">{addressEdit ? "Edit address" : "Add an address"}</h3>
+                <p className="mt-1 text-[11px] text-muted">Enter the destination for your delivery.</p>
               </div>
-              <button type="button" onClick={() => setAddressOpen(false)} aria-label="Close address form" className="grid size-8 place-items-center text-[#82796e] transition hover:bg-[#eee8df] hover:text-[#241e19]">
+              <button type="button" onClick={() => setAddressOpen(false)} aria-label="Close address form" className="grid size-8 place-items-center text-muted transition hover:bg-surface-subtle hover:text-dark">
                 <X className="size-4" />
               </button>
             </div>
@@ -789,6 +791,7 @@ export default function AccountPage() {
                     id={`address-${key}`}
                     required
                     className={fieldClass}
+                    placeholder={title}
                     value={addressForm[key]}
                     onChange={(event) => setAddressForm({ ...addressForm, [key]: event.target.value })}
                   />
@@ -804,6 +807,7 @@ export default function AccountPage() {
                 minLength={5}
                 rows={3}
                 className={fieldClass}
+                placeholder="House, road, area and delivery instructions"
                 value={addressForm.streetAddress}
                 onChange={(event) => setAddressForm({ ...addressForm, streetAddress: event.target.value })}
               />
@@ -819,11 +823,11 @@ export default function AccountPage() {
               Set as my default delivery address
             </label>
 
-            <div className="mt-7 flex flex-col-reverse gap-2 border-t border-[#e5ded2] pt-5 sm:flex-row sm:justify-end">
-              <button type="button" onClick={() => setAddressOpen(false)} className="border border-[#d8d0c4] px-5 py-3 text-[11px] font-semibold text-[#71685d] transition hover:bg-[#f0ebe2]">
+            <div className="mt-7 flex flex-col-reverse gap-2 border-t border-border-gold pt-5 sm:flex-row sm:justify-end">
+              <button type="button" onClick={() => setAddressOpen(false)} className="border border-border-gold px-5 py-3 text-[11px] font-semibold text-[#71685d] transition hover:bg-surface-subtle">
                 Cancel
               </button>
-              <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-2 bg-[#29221b] px-5 py-3 text-[11px] font-semibold text-[#f5eee2] transition hover:bg-[#493a29] disabled:opacity-60">
+              <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-2 bg-dark px-5 py-3 text-[11px] font-semibold text-cream transition hover:bg-dark/90 disabled:opacity-60">
                 {saving && <LoaderCircle className="size-3.5 animate-spin" />}
                 {addressEdit ? "Save address" : "Add address"}
               </button>
