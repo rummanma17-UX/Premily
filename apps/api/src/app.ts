@@ -5,6 +5,7 @@ import { env } from "./config/env.js";
 import { requireAuth, type AuthRequest } from "./middleware/auth.js";
 import { errorHandler } from "./middleware/error-handler.js";
 import { adminRouter } from "./modules/admin/admin.routes.js";
+import { accountRouter } from "./modules/account/account.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
 import { campaignsRouter } from "./modules/campaigns/campaigns.routes.js";
 import { cartRouter } from "./modules/cart/cart.routes.js";
@@ -32,6 +33,7 @@ app.use(cookieParser());
 // Feature routes
 app.use("/api/categories", categoriesRouter);
 app.use("/api/auth", authRouter);
+app.use("/api/account", accountRouter);
 app.use("/api/products", productsRouter);
 app.use("/api/cart", cartRouter);
 app.use("/api/orders", ordersRouter);
