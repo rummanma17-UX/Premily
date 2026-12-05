@@ -68,7 +68,6 @@ Copy `apps/api/.env.example` to `apps/api/.env` and review each value:
 | `DATABASE_URL` | PostgreSQL connection string |
 | `JWT_SECRET` | Secret used for JWT signing and verification |
 | `WEB_ORIGIN` | Allowed web origin(s); the application parses a comma-separated list |
-| `ALLOW_DEMO_SEED_RESET` | Explicit opt-in guard for the seed script's reset behavior |
 
 Never commit `.env` files or real secrets. Values prefixed with `NEXT_PUBLIC_` belong to the web application, not the API.
 
@@ -167,6 +166,8 @@ pnpm --filter api test
 ```
 
 Integration tests may require a correctly configured database and environment. Read the test setup before running them against a non-disposable database.
+
+The current seed script upserts Bangladesh district-shipping reference records. It does not create demo marketplace records or delete existing data.
 
 ## Operational cautions
 

@@ -113,13 +113,13 @@ pnpm --filter web dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### 7. Optional development seed
+### 7. Optional reference-data seed
 
 ```bash
 pnpm --filter api seed
 ```
 
-The seed script is intended for development data. Inspect `apps/api/prisma/seed.ts` and its reset guard before running it against any database containing data you care about. Do not use demo credentials or fixtures as production data.
+The current seed script upserts Bangladesh district-shipping reference records. It does not create demo marketplace accounts or delete existing data. Review `apps/api/prisma/seed.ts` before changing its behavior.
 
 ## Useful root commands
 
