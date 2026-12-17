@@ -1,48 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  /* ==================== PREMILY BRAND COLORS ==================== */
   --color-gold: #D4B375;
   --color-deep: #B8924B;
   --color-light-gold: #E3C793;
   --color-dark: #1E1916;
   --color-cream: #FAF3E8;
   --color-muted: #68605B;
-
-  /* Card & Surface Tokens */
   --color-surface: #FFFFFF;
   --color-surface-subtle: #F5EFE6;
   --color-border-gold: #EADFCD;
-
-  /* State & Functional Colors */
   --color-success-bg: #ECFDF5;
   --color-success: #047857;
   --color-success-border: #A7F3D0;
-
   --color-warning-bg: #FEF3C7;
   --color-warning: #B45309;
-
   --color-error-bg: #FFE4E6;
   --color-error: #BE123C;
-
-  /* ==================== TYPOGRAPHY & FONTS ==================== */
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-cinzel), Georgia, serif;
-
-  /* Custom Animations & Transitions */
-  --ease-premily: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-premily: cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
-/* ==================== BASE RESET & CSS VARIABLES ==================== */
 :root {
   color-scheme: light;
-  --background: var(--color-cream);
-  --foreground: var(--color-dark);
-  
-  /* Gradient Shortcuts */
-  --gradient-gold: linear-gradient(135deg, #E3C793 0%, #B8924B 100%);
-  --gradient-dark: linear-gradient(135deg, #2D2723 0%, #1E1916 100%);
+  --background: #FAF8F4;
+  --foreground: #1E1916;
+  --surface: #FFFFFF;
+  --surface-muted: #F5F1EA;
+  --border-subtle: #EAE3D8;
+  --shadow-card: 0 2px 12px rgb(30 25 22 / 4%);
+  --shadow-card-hover: 0 12px 28px rgb(30 25 22 / 9%);
 }
+
+* { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
@@ -53,93 +44,79 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: var(--background);
+  overflow-x: hidden;
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  overflow-x: hidden;
 }
 
-/* ==================== CUSTOM SCROLLBAR ==================== */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+button, input, select, textarea { font: inherit; }
 
-::-webkit-scrollbar-track {
-  background: var(--color-cream);
-}
+a { text-underline-offset: 3px; }
 
-::-webkit-scrollbar-thumb {
-  background: var(--color-light-gold);
-  border-radius: 9999px;
-  border: 2px solid var(--color-cream);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-deep);
-}
-
-/* Hide scrollbar utility class */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* ==================== REUSABLE UTILITY CLASSES ==================== */
-@layer utilities {
-  /* Gold Gradient Button */
-  .gbtn {
-    background: var(--gradient-gold);
-    color: var(--color-dark);
-    font-weight: 600;
-    transition: all 0.2s var(--ease-premily);
-  }
-  
-  .gbtn:hover {
-    filter: brightness(1.05);
-    box-shadow: 0 4px 12px rgba(184, 146, 75, 0.3);
-    transform: translateY(-1px);
-  }
-
-  .gbtn:active {
-    transform: translateY(0);
-  }
-
-  /* Luxury Card Styles */
-  .premily-card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border-gold);
-    border-radius: 1rem; /* 16px */
-    transition: all 0.25s var(--ease-premily);
-  }
-
-  .premily-card-hover:hover {
-    box-shadow: 0 12px 28px -12px rgba(184, 146, 75, 0.25);
-    transform: translateY(-2px);
-  }
-
-  /* Glassmorphism Effect */
-  .premily-glass {
-    background: rgba(250, 243, 232, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(212, 179, 117, 0.3);
-  }
-}
-
-/* ==================== SELECTION & FOCUS STATES ==================== */
 ::selection {
-  background-color: var(--color-light-gold);
+  background: var(--color-light-gold);
   color: var(--color-dark);
 }
 
-/* Remove the default square focus outline site-wide */
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-button:focus-visible {
-  outline: none;
+:focus-visible {
+  outline: 2px solid var(--color-deep);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb {
+  background: #D8C9AE;
+  border: 2px solid var(--background);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-deep); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@layer utilities {
+  .gbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-gold);
+    color: var(--color-dark);
+    font-weight: 700;
+    transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .gbtn:hover {
+    background: var(--color-light-gold);
+    box-shadow: 0 5px 14px rgb(184 146 75 / 18%);
+    transform: translateY(-1px);
+  }
+  .gbtn:active { transform: translateY(0); }
+
+  .premily-card {
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .premily-card-hover:hover {
+    border-color: #D7C6A7;
+    box-shadow: var(--shadow-card-hover);
+  }
+  .premily-glass {
+    background: rgb(255 255 255 / 92%);
+    border: 1px solid rgb(234 227 216 / 90%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

@@ -26,7 +26,6 @@ export default async function ProductsCatalogPage({
   const isMart = params.mart === "true";
   const sort = params.sort || "newest";
 
-  // Build query string for API
   const query = new URLSearchParams();
   if (q) query.set("q", q);
   if (categorySlug) query.set("category", categorySlug);
@@ -39,182 +38,135 @@ export default async function ProductsCatalogPage({
     apiFetch<ProductListResponse>(`/api/products?${query.toString()}`).catch(() => null),
     apiFetch<Category[]>("/api/categories").catch(() => []),
   ]);
-
   const products: Product[] = productsData?.products ?? [];
-
   const totalCount = productsData?.pagination?.total ?? products.length;
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
-      {/* Breadcrumb Navigation */}
-      <nav className="text-xs text-muted flex items-center gap-1.5">
-        <Link href="/" className="hover:text-dark">Home</Link>
-        <ChevronRight className="w-3 h-3 text-border-gold" />
-        <span className="text-dark font-medium">All Catalog</span>
+    <main className="mx-auto w-full max-w-[1440px] flex-1 space-y-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-9">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-muted">
+        <Link href="/" className="transition-colors hover:text-dark">Home</Link>
+        <ChevronRight className="size-3 text-border-gold" aria-hidden="true" />
+        <span className="font-medium text-dark">Products</span>
         {categorySlug && (
           <>
-            <ChevronRight className="w-3 h-3 text-border-gold" />
-            <span className="text-deep font-semibold capitalize">{categorySlug}</span>
+            <ChevronRight className="size-3 text-border-gold" aria-hidden="true" />
+            <span className="font-medium capitalize text-deep">{categorySlug.replace(/-/g, " ")}</span>
           </>
         )}
       </nav>
 
-      {/* Main Grid: Sidebar Filters + Products Column */}
-      <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 items-start">
-        {/* Sidebar Filters */}
-        <aside className="premily-card p-5 rounded-2xl border border-border-gold bg-white shadow-xs space-y-5">
-          <div className="flex items-center justify-between border-b border-border-gold/40 pb-3">
-            <span className="font-semibold text-sm text-dark flex items-center gap-1.5">
-              <SlidersHorizontal className="w-4 h-4 text-deep" />
-              Filter Catalog
-            </span>
+      <header className="flex flex-col justify-between gap-3 border-b border-border-gold/70 pb-5 sm:flex-row sm:items-end">
+        <div>
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-deep">The collection</p>
+          <h1 className="font-serif text-2xl font-semibold tracking-tight text-dark sm:text-3xl">
+            {q ? `Results for “${q}”` : categorySlug ? categorySlug.replace(/-/g, " ") : "Explore products"}
+          </h1>
+          <p className="mt-2 text-xs leading-5 text-muted sm:text-sm">
+            Discover products from independent stores across Bangladesh.
+          </p>
+        </div>
+        <p className="text-xs text-muted"><span className="font-semibold text-dark">{totalCount.toLocaleString("en-BD")}</span> products</p>
+      </header>
+
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8">
+        <aside className="premily-card space-y-5 p-4 sm:p-5">
+          <div className="flex items-center justify-between border-b border-border-gold/70 pb-3">
+            <h2 className="flex items-center gap-2 text-xs font-bold text-dark">
+              <SlidersHorizontal className="size-4 text-deep" aria-hidden="true" />
+              Refine results
+            </h2>
             {(q || categorySlug || minPrice || maxPrice || isMart) && (
-              <Link href="/products" className="text-xs text-deep font-semibold hover:underline flex items-center gap-1">
-                <X className="w-3 h-3" />
-                Reset
+              <Link href="/products" className="flex items-center gap-1 text-[10px] font-semibold text-deep hover:underline">
+                <X className="size-3" aria-hidden="true" /> Clear
               </Link>
             )}
           </div>
 
-          {/* PREMILY Mart Filter */}
           <div className="space-y-2">
-            <span className="block text-xs font-semibold text-dark">Trust & Badges</span>
+            <h3 className="text-[10px] font-bold uppercase tracking-[.12em] text-muted">Official marketplace</h3>
             <Link
               href={isMart ? "/products" : "/products?mart=true"}
-              className={`flex items-center justify-between p-2 rounded-xl text-xs border transition-all ${
-                isMart
-                  ? "bg-dark text-light-gold border-gold"
-                  : "bg-surface-subtle text-dark border-border-gold/60 hover:border-deep"
-              }`}
+              aria-pressed={isMart}
+              className={`flex items-center justify-between rounded-lg border px-3 py-2.5 text-xs transition-colors ${isMart ? "border-dark bg-dark text-cream" : "border-border-gold bg-surface-subtle text-dark hover:border-deep"}`}
             >
-              <span className="font-medium">Official PREMILY Mart</span>
-              <span className="text-[10px] font-bold">MART</span>
+              <span>PREMILY Mart</span><span className="text-[9px] font-bold tracking-wider">MART</span>
             </Link>
           </div>
 
-          {/* Categories */}
-          <div className="space-y-2 border-t border-border-gold/30 pt-4">
-            <span className="block text-xs font-semibold text-dark">Categories</span>
-            <div className="space-y-1 text-xs">
-              <Link
-                href="/products"
-                className={`block px-2.5 py-1.5 rounded-lg transition-colors ${
-                  !categorySlug ? "bg-cream text-deep font-semibold" : "text-muted hover:text-dark"
-                }`}
-              >
-                All Departments
+          <div className="space-y-2 border-t border-border-gold/60 pt-4">
+            <h3 className="text-[10px] font-bold uppercase tracking-[.12em] text-muted">Categories</h3>
+            <nav aria-label="Product categories" className="max-h-72 space-y-0.5 overflow-y-auto pr-1">
+              <Link href="/products" className={`block rounded-lg px-3 py-2 text-xs transition-colors ${!categorySlug ? "bg-cream font-semibold text-deep" : "text-muted hover:bg-surface-subtle hover:text-dark"}`}>
+                All products
               </Link>
               {categories.map((cat) => (
                 <Link
                   key={cat.id}
-                  href={`/products?category=${cat.slug}`}
-                  className={`block px-2.5 py-1.5 rounded-lg transition-colors ${
-                    categorySlug === cat.slug
-                      ? "bg-cream text-deep font-semibold"
-                      : "text-muted hover:text-dark"
-                  }`}
+                  href={`/products?category=${encodeURIComponent(cat.slug)}`}
+                  className={`block rounded-lg px-3 py-2 text-xs transition-colors ${categorySlug === cat.slug ? "bg-cream font-semibold text-deep" : "text-muted hover:bg-surface-subtle hover:text-dark"}`}
                 >
                   {cat.name}
                 </Link>
               ))}
-            </div>
+            </nav>
           </div>
 
-          {/* Price Range Filter Form */}
-          <div className="space-y-2 border-t border-border-gold/30 pt-4">
-            <span className="block text-xs font-semibold text-dark">Price Range (৳)</span>
-            <form action="/products" method="GET" className="space-y-2 text-xs">
+          <div className="space-y-2 border-t border-border-gold/60 pt-4">
+            <h3 className="text-[10px] font-bold uppercase tracking-[.12em] text-muted">Price range</h3>
+            <form action="/products" method="GET" className="space-y-3">
               {categorySlug && <input type="hidden" name="category" value={categorySlug} />}
               {isMart && <input type="hidden" name="mart" value="true" />}
               {q && <input type="hidden" name="q" value={q} />}
-
-              <div className="flex items-center gap-2">
-                <input
-                  type="number"
-                  name="minPrice"
-                  placeholder="Min"
-                  defaultValue={minPrice}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-border-gold bg-cream text-dark outline-none focus:border-deep"
-                />
-                <span className="text-muted">-</span>
-                <input
-                  type="number"
-                  name="maxPrice"
-                  placeholder="Max"
-                  defaultValue={maxPrice}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-border-gold bg-cream text-dark outline-none focus:border-deep"
-                />
+              <div className="grid grid-cols-2 gap-2">
+                <label className="space-y-1 text-[10px] text-muted">
+                  Minimum
+                  <input type="number" name="minPrice" min="0" placeholder="৳ Min" defaultValue={minPrice} className="w-full rounded-lg border border-border-gold bg-white px-2.5 py-2 text-xs text-dark outline-none transition focus:border-deep" />
+                </label>
+                <label className="space-y-1 text-[10px] text-muted">
+                  Maximum
+                  <input type="number" name="maxPrice" min="0" placeholder="৳ Max" defaultValue={maxPrice} className="w-full rounded-lg border border-border-gold bg-white px-2.5 py-2 text-xs text-dark outline-none transition focus:border-deep" />
+                </label>
               </div>
-
-              <button
-                type="submit"
-                className="w-full py-1.5 rounded-lg bg-dark text-cream hover:bg-black font-semibold text-xs transition-colors cursor-pointer"
-              >
-                Apply Price
+              <button type="submit" className="w-full rounded-lg bg-dark px-3 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#332B25]">
+                Apply filters
               </button>
             </form>
           </div>
         </aside>
 
-        {/* Products Column */}
-        <div className="space-y-4">
-          {/* Top Sort & Results Counter Bar */}
-          <div className="premily-card p-3.5 sm:p-4 rounded-2xl border border-border-gold bg-white shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
-            <span className="text-muted">
-              Showing <b className="text-dark">{totalCount}</b> products
-              {q && <> for &quot;<b className="text-deep">{q}</b>&quot;</>}
-            </span>
-
-            {/* Sort Options */}
-            <div className="flex items-center gap-2 ml-auto">
-              <span className="text-muted hidden sm:inline">Sort:</span>
-              <div className="flex items-center gap-1.5 bg-cream p-1 rounded-xl border border-border-gold/40 text-xs">
+        <section aria-label="Product results" className="min-w-0 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-muted">
+              {q ? <>Showing matches for <span className="font-semibold text-dark">“{q}”</span></> : "Browse the latest from our stores"}
+            </p>
+            <div className="flex items-center gap-1 rounded-lg border border-border-gold bg-white p-1 text-[11px]">
+              <span className="px-2 text-muted">Sort</span>
+              {(["newest", "popular", "rating"] as const).map((value) => (
                 <Link
-                  href={`/products?${new URLSearchParams({ ...params, sort: "newest" }).toString()}`}
-                  className={`px-2.5 py-1 rounded-lg transition-colors ${
-                    sort === "newest" ? "bg-white font-semibold text-deep shadow-xs" : "text-muted hover:text-dark"
-                  }`}
+                  key={value}
+                  href={`/products?${new URLSearchParams({ ...params, sort: value }).toString()}`}
+                  aria-current={sort === value ? "page" : undefined}
+                  className={`rounded-md px-2.5 py-1.5 capitalize transition-colors ${sort === value ? "bg-cream font-semibold text-dark" : "text-muted hover:text-dark"}`}
                 >
-                  Newest
+                  {value}
                 </Link>
-                <Link
-                  href={`/products?${new URLSearchParams({ ...params, sort: "popular" }).toString()}`}
-                  className={`px-2.5 py-1 rounded-lg transition-colors ${
-                    sort === "popular" ? "bg-white font-semibold text-deep shadow-xs" : "text-muted hover:text-dark"
-                  }`}
-                >
-                  Popular
-                </Link>
-                <Link
-                  href={`/products?${new URLSearchParams({ ...params, sort: "rating" }).toString()}`}
-                  className={`px-2.5 py-1 rounded-lg transition-colors ${
-                    sort === "rating" ? "bg-white font-semibold text-deep shadow-xs" : "text-muted hover:text-dark"
-                  }`}
-                >
-                  Rating
-                </Link>
-              </div>
+              ))}
             </div>
           </div>
 
-          {/* Product Grid */}
           {products.length === 0 ? (
-            <div className="premily-card p-12 text-center rounded-2xl border border-border-gold bg-white space-y-3">
-              <p className="text-sm text-muted">
-                No products found matching your current filter criteria.
-              </p>
-              <Link href="/products" className="gbtn inline-block px-5 py-2 rounded-full text-xs font-semibold">
-                Clear Filters
-              </Link>
+            <div className="premily-card flex min-h-64 flex-col items-center justify-center gap-3 p-8 text-center">
+              <div className="grid size-12 place-items-center rounded-full bg-cream text-deep"><SlidersHorizontal className="size-5" /></div>
+              <h2 className="text-sm font-semibold text-dark">No products found</h2>
+              <p className="max-w-sm text-xs leading-5 text-muted">Try a different search or remove some filters to see more products.</p>
+              <Link href="/products" className="gbtn rounded-full px-5 py-2.5 text-xs">Clear filters</Link>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4">
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4">
+              {products.map((product) => <ProductCard key={product.id} product={product} />)}
             </div>
           )}
-        </div>
+        </section>
       </div>
     </main>
   );
