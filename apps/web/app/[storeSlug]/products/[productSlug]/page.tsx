@@ -28,7 +28,7 @@ export default async function StoreProductPage({
   }
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <main className="mx-auto w-full max-w-[1440px] space-y-7 px-4 py-6 sm:px-6 lg:px-8 lg:py-9">
       {/* Store Breadcrumb Navigation */}
       <nav className="text-xs text-muted flex items-center flex-wrap gap-1.5">
         <Link href="/" className="hover:text-dark">Marketplace</Link>
@@ -43,7 +43,7 @@ export default async function StoreProductPage({
       </nav>
 
       {/* Main 3-Column Product Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-[420px_1fr_300px] gap-6 items-start">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 xl:grid-cols-[minmax(340px,420px)_minmax(0,1fr)_280px] xl:gap-7">
         {/* Left Column: Multi-Image Gallery */}
         <div>
           <ImageGallery images={product.images} productName={product.name} />
@@ -80,8 +80,17 @@ export default async function StoreProductPage({
         </aside>
       </div>
 
+      <section className="premily-card space-y-3 p-5 sm:p-6" aria-labelledby="store-product-description">
+        <h2 id="store-product-description" className="border-b border-border-gold/70 pb-3 font-serif text-lg font-semibold text-dark">
+          About this product
+        </h2>
+        <p className="whitespace-pre-line text-sm leading-7 text-dark/85">
+          {product.description || "The seller has not added a product description yet."}
+        </p>
+      </section>
+
       {/* Verified Reviews Section */}
-      <div className="pt-4">
+      <div className="pt-1">
         <ReviewsSection
           productId={product.id}
           initialReviews={product.reviews}

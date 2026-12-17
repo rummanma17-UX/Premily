@@ -22,7 +22,7 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <main className="mx-auto w-full max-w-[1440px] space-y-7 px-4 py-6 sm:px-6 lg:px-8 lg:py-9">
       {/* Breadcrumb Navigation */}
       <nav className="text-xs text-muted flex items-center flex-wrap gap-1.5">
         <Link href="/" className="hover:text-dark">Home</Link>
@@ -37,7 +37,7 @@ export default async function ProductDetailPage({
       </nav>
 
       {/* Main 3-Column Product Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-[420px_1fr_300px] gap-6 items-start">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 xl:grid-cols-[minmax(340px,420px)_minmax(0,1fr)_280px] xl:gap-7">
         {/* Left Column: Multi-Image Gallery */}
         <div>
           <ImageGallery images={product.images} productName={product.name} />
@@ -76,7 +76,7 @@ export default async function ProductDetailPage({
             </div>
 
             <p className="text-[11px] text-muted leading-relaxed">
-              Fulfills orders directly across Bangladesh. Rated for genuine items and prompt dispatch.
+              Visit this store to browse its other products and store information.
             </p>
 
             <Link
@@ -97,12 +97,7 @@ export default async function ProductDetailPage({
         </h2>
         <div className="text-xs sm:text-sm text-dark/90 leading-relaxed space-y-3">
           <p>{product.description}</p>
-          <ul className="list-disc pl-5 text-muted space-y-1">
-            <li>Handcrafted with premium materials</li>
-            <li>Designed for durability and easy cleaning</li>
-            <li>Inspected for quality prior to fulfillment</li>
-            <li>Covered under seller return warranty</li>
-          </ul>
+
         </div>
       </div>
 
